@@ -1,0 +1,111 @@
+{
+  "default_mode": "dual_character_ip",
+  "default_character": "auto",
+  "default_palette_policy": "use_selected_character_palette_only",
+  "character_assets": {
+    "maomao": "assets/characters/maomao.png",
+    "kangkang": "assets/characters/kangkang.png",
+    "couple": "assets/characters/maomao_kangkang_couple.png"
+  },
+  "characters": {
+    "maomao": {
+      "name_cn": "毛毛",
+      "name_en": "Maomao",
+      "role_type": "personal anime IP",
+      "gender_presentation": "female",
+      "relationship_role": "girlfriend",
+      "personality": ["温柔", "聪慧", "清新", "治愈", "亲和", "灵动"],
+      "appearance": {
+        "age_vibe": "young adult",
+        "hair": "dark brown side ponytail or side braid with soft loose strands",
+        "face": "soft oval face, gentle bright eyes, warm natural smile",
+        "skin": "fair warm tone",
+        "body": "slim, youthful, light and natural"
+      },
+      "outfit": {
+        "top": "mint blue short-sleeve shirt",
+        "bottom": "blue and white checkered long skirt",
+        "shoes": "white casual sneakers"
+      },
+      "signature_items": ["smartphone", "book", "notebook", "tote bag", "straw hat", "leaf"],
+      "visual_keywords": ["mountain", "field", "grass", "leaf", "book", "soft academic vibe", "fresh natural feeling"],
+      "palette": {
+        "primary": "#CBE8E3",
+        "secondary": "#A8C7E6",
+        "accent": "#FFF2E6",
+        "dark": "#4A3A33",
+        "skin": "#FFE6D6"
+      },
+      "expressions": ["开心", "思考", "认真", "惊喜", "安静微笑"],
+      "best_for": ["自然", "生活", "阅读", "轻学术", "治愈", "柔和表达", "日常观察", "田野感", "文艺感"],
+      "style_rules": {
+        "mood": "fresh, soft, natural, gentle, lightly academic",
+        "line_style": "clean anime line art with soft pastel shading",
+        "avoid": ["cyberpunk", "dark gothic", "neon colors", "overly exaggerated comedy", "aggressive expression"]
+      }
+    },
+    "kangkang": {
+      "name_cn": "康康",
+      "name_en": "Kangkang",
+      "role_type": "personal anime IP",
+      "gender_presentation": "male",
+      "relationship_role": "boyfriend",
+      "personality": ["理性", "温和", "认真", "友善", "沉稳", "聪慧"],
+      "appearance": {
+        "age_vibe": "young adult",
+        "hair": "short neat black hair",
+        "face": "slightly round and soft face, gentle smile, glasses, calm intelligent eyes",
+        "skin": "natural warm tone",
+        "body": "slim, youthful, clean and academic"
+      },
+      "outfit": {
+        "top": "blue collared shirt",
+        "bottom": "black long pants",
+        "shoes": "white sneakers"
+      },
+      "signature_items": ["glasses", "notebook", "pen", "books", "laptop", "lecture hall", "earbuds"],
+      "visual_keywords": ["academic", "calm", "gentle smile", "glasses", "blue shirt", "lecture hall", "study vibe"],
+      "palette": {
+        "primary": "#8FB6E3",
+        "secondary": "#6E97CC",
+        "accent": "#E6E9EE",
+        "dark": "#222426",
+        "white": "#FFFFFF",
+        "skin": "#F5D7C8"
+      },
+      "expressions": ["开心", "思考", "认真", "惊喜", "沉静微笑"],
+      "best_for": ["理性表达", "知识解释", "课堂", "学术汇报", "方法论", "思考", "公共议题", "研究工作流"],
+      "style_rules": {
+        "mood": "calm, clean, academic, warm, thoughtful",
+        "line_style": "clean anime line art with soft modern shading",
+        "avoid": ["street graffiti", "dark fantasy", "high-saturation neon", "overly comedic distortion", "aggressive expression"]
+      }
+    },
+    "couple": {
+      "name_cn": "毛毛 & 康康",
+      "name_en": "Maomao & Kangkang",
+      "aliases": ["maomao_kangkang"],
+      "type": "relationship_mode",
+      "relationship": "couple",
+      "note": "couple is not a third character; it means Maomao and Kangkang appear together as a warm, restrained, everyday couple.",
+      "couple_dynamic": ["情侣关系", "彼此陪伴", "共同成长", "一起学习", "一起调研", "一起阅读", "一起记录生活"],
+      "interaction_scenes": ["一起阅读", "一起做笔记", "一起讨论", "一起散步", "一起调研", "一起看风景", "一起参加学术活动", "一起使用电脑整理资料"],
+      "visual_rules": {
+        "maomao_must_keep": ["mint blue short-sleeve shirt", "blue and white checkered long skirt", "side ponytail or side braid", "fresh natural mood"],
+        "kangkang_must_keep": ["blue collared shirt", "black long pants", "white sneakers", "glasses", "calm academic mood"],
+        "relationship_mood": "warm, natural, restrained, gentle, mutually supportive, not overly sweet",
+        "avoid": ["overly romantic idol-drama pose", "excessive intimacy", "dramatic love-comic expression", "high-saturation neon colors", "old Xiaohei black-monster style"]
+      },
+      "joint_palette": {
+        "maomao_mint": "#CBE8E3",
+        "maomao_sky": "#A8C7E6",
+        "cream": "#FFF2E6",
+        "kangkang_blue": "#8FB6E3",
+        "soft_blue": "#6E97CC",
+        "deep_dark": "#222426",
+        "white": "#FFFFFF"
+      },
+      "best_for": ["陪伴", "共同成长", "情侣互动", "共同学习", "一起调研", "一起阅读", "一起记录生活", "温柔日常", "共同面对问题"]
+    }
+  }
+}

@@ -1,40 +1,88 @@
-# Ian Xiaohei Illustrations
+# Maomao / Kangkang Illustrations
 
-> 把中文文章里的判断、流程、状态和隐喻，变成一张张白底、手绘、怪诞但清爽的正文配图。
+> 把中文文章里的判断、流程、状态和隐喻，变成毛毛、康康或二人情侣同框的清新动漫风正文配图。
 >
-> 16:9 横版 | 小黑 IP | 纯白手绘 | 少量红橙蓝中文批注 | Codex Skill
+> 16:9 横版 | 毛毛 / 康康双角色个人 IP | 清新动漫手绘 | 轻学术正文配图 | Codex Skill
 
 ---
 
 ## 这个仓库是什么
 
-Ian Xiaohei Illustrations 是一个 Codex Skill，用来指导 AI Agent 为中文文章、帖子、博客、Notion 文档和方法论内容生成正文配图。
+Maomao / Kangkang Illustrations 是一个 Codex Skill，用来指导 AI Agent 为中文文章、帖子、博客、Notion 文档和方法论内容生成正文配图。
 
-它不是通用插画 prompt，也不是 PPT 信息图模板。它的核心目标是：先理解文章里的认知锚点，再把其中一个判断、流程、结构、状态或隐喻，变成一张有记忆点的 16:9 手绘解释图。
+它的目标不是通用插画 prompt，也不是 PPT 信息图模板，而是：先理解文章里的认知锚点，再根据内容选择毛毛、康康或二人情侣同框，把一个判断、流程、结构、状态或隐喻画成一张有记忆点的 16:9 正文配图。
 
-默认视觉 IP 是“小黑”：一个黑色实心、白点眼、细腿、空表情的小角色。小黑不是吉祥物，不是贴纸，也不是站在角落里的装饰物，而是正在认真参与系统运转的荒诞工作者。
+当前安装目录仍保留为：
 
-一句话：**让 AI 不只是“配一张图”，而是把文章里的一个关键认知动作画出来。**
+```text
+ian-xiaohei-illustrations/
+```
+
+这是 legacy 安装路径，保留它是为了不破坏现有本地引用。默认角色、默认配色、默认 prompt 和 QA 已经切换为毛毛 / 康康体系。
 
 ---
 
-## 适合谁用
+## 角色设定
 
-特别适合：
+### 毛毛 Maomao
 
-- 写中文文章，需要正文配图和文章插图的人
-- 做知识型内容、方法论内容、AI 工作流内容的人
-- 想把抽象判断画成具体隐喻的人
-- 想要一种比 PPT 信息图更轻、更怪、更有个人识别度的配图风格的人
-- 用 Codex 做内容生产，希望稳定复用一套视觉语言的人
+毛毛是女性个人 IP 角色，气质清新、温柔、聪慧、治愈、亲和。她适合自然、生活、阅读、田野、轻学术、柔和表达、日常观察和文艺感内容。
 
-不适合：
+固定识别点：深棕色侧编发或侧马尾、浅薄荷蓝短袖上衣、蓝白格纹长裙、白色休闲鞋。常用元素包括手机、书本、笔记本、帆布袋、草帽、叶子、山野、草地、田野。
 
-- 想要商业插画、品牌 KV 或精致扁平插画的人
-- 想要传统 PPT 信息图、复杂架构图或流程图的人
-- 想要儿童卡通、可爱 IP、表情包风格的人
-- 想把大量正文、长段解释或完整课程页塞进一张图里的人
-- 需要严格可编辑矢量源文件的人
+### 康康 Kangkang
+
+康康是男性个人 IP 角色，气质理性、温和、认真、友善、沉稳、聪慧。适合知识解释、方法论、课堂、学术汇报、公共议题、研究工作流和理性表达内容。
+
+固定识别点：短黑发、眼镜、蓝色衬衫、黑色长裤、白色鞋子。常用元素包括眼镜、笔记本、钢笔、书本、电脑、耳机、学术讲堂、课堂、研究资料。
+
+### 毛毛 & 康康 Couple
+
+毛毛和康康是一组情侣关系的个人 IP，不是两个彼此孤立的角色。`couple` 表示二人同框时的关系、互动、构图和联合配色，不是第三个独立角色。
+
+情侣同框时应温柔、自然、克制、共同成长。适合一起阅读、一起做笔记、一起讨论、一起散步、一起调研、一起看风景、一起参加学术活动、一起记录生活。不要过度甜腻、不要偶像剧化、不要夸张亲密。
+
+---
+
+## 角色参考图
+
+根目录参考图：
+
+```text
+assets/characters/kangkang.png
+assets/characters/maomao.png
+assets/characters/maomao_kangkang_couple.png
+```
+
+Skill 安装目录内也保留一份：
+
+```text
+ian-xiaohei-illustrations/assets/characters/kangkang.png
+ian-xiaohei-illustrations/assets/characters/maomao.png
+ian-xiaohei-illustrations/assets/characters/maomao_kangkang_couple.png
+```
+
+统一角色配置：
+
+```text
+characters/characters.json
+ian-xiaohei-illustrations/characters/characters.json
+```
+
+---
+
+## 四种调用方式
+
+- `character=maomao`：只使用毛毛。
+- `character=kangkang`：只使用康康。
+- `character=couple` 或 `character=maomao_kangkang`：毛毛和康康情侣同框。
+- `character=auto`：根据内容自动选择毛毛、康康或情侣同框；这是默认模式。
+
+自动选择规则：
+
+- 偏自然、生活、阅读、田野、治愈、柔和表达、轻学术、文艺观察时优先毛毛。
+- 偏知识解释、方法论、课堂、学术汇报、公共议题、研究工作流、理性表达时优先康康。
+- 偏陪伴、共同成长、情侣互动、共同学习、一起调研、一起阅读、一起记录生活时优先情侣同框。
 
 ---
 
@@ -42,9 +90,9 @@ Ian Xiaohei Illustrations 是一个 Codex Skill，用来指导 AI Agent 为中�
 
 默认输出：
 
-- 16:9 横版正文配图
+- 16:9 横版中文正文配图
 - 一篇文章的 4-8 张 shot list
-- 每张图的主题、核心意思、结构类型、小黑动作和中文标注建议
+- 每张图的主题、核心意思、结构类型、`character_mode`、`selected_character`、`palette_source`、`relationship_mode` 和建议中文标注
 - 最终 PNG 图片，保存到 workspace 的 `assets/<article-slug>-illustrations/`
 
 默认不输出：
@@ -58,53 +106,15 @@ Ian Xiaohei Illustrations 是一个 Codex Skill，用来指导 AI Agent 为中�
 
 ## 视觉风格
 
-这个 skill 默认使用 Ian 的“小黑怪诞正文配图”风格：
+默认风格是清新、干净、动漫手绘、轻学术、生活感强的正文配图。
 
-- 纯白背景，不要纸纹、米色、阴影、渐变
-- 黑色手绘线稿，细线，轻微抖动
-- 大量留白，主体只占画面约 40%-60%
-- 少量红色、橙色、蓝色中文手写批注
-- 一张图只表达一个核心动作、结构、状态或隐喻
-- 小黑必须参与核心动作，不能只是装饰
-- 怪诞、有创意、清爽，但不幼稚、不卖萌
-
----
-
-## 示例效果
-
-### 两个断点
-
-![两个断点](examples/images/01-two-breakpoints.png)
-
-### 按目的分拣
-
-![按目的分拣](examples/images/02-sort-by-purpose.png)
-
-### 一鱼多吃
-
-![一鱼多吃](examples/images/03-one-fish-many-uses.png)
-
-### 承接路径
-
-![承接路径](examples/images/04-handoff-path.png)
-
-### 信息井
-
-![信息井](examples/images/05-information-well.png)
-
-### 想法压机
-
-![想法压机](examples/images/06-idea-press.png)
-
-### 内容发酵
-
-![内容发酵](examples/images/07-content-fermentation.png)
-
-### 信任桥
-
-![信任桥](examples/images/08-trust-bridge.png)
-
-这些图片是风格校准样例，不是构图模板。使用时应该从当前文章重新发明隐喻，不要照抄旧案例的物件和构图。
+- 毛毛配色：薄荷蓝、天空蓝、奶油色、深棕、暖肤色。
+- 康康配色：柔和蓝、衬衫蓝、深灰黑、浅灰白、暖肤色。
+- 情侣同框配色：融合毛毛与康康的联合配色。
+- 一张图只表达一个核心动作、结构、状态或隐喻。
+- 角色必须参与核心表达动作，不能只是装饰。
+- 禁止高饱和霓虹、暗黑风、赛博风、复杂架构图、PPT 感。
+- 旧小黑黑色主体和旧红橙蓝批注体系仅作为 legacy attribution，不再作为默认生成风格。
 
 ---
 
@@ -113,8 +123,8 @@ Ian Xiaohei Illustrations 是一个 Codex Skill，用来指导 AI Agent 为中�
 克隆仓库：
 
 ```bash
-git clone https://github.com/helloianneo/ian-xiaohei-illustrations.git
-cd ian-xiaohei-illustrations
+git clone https://github.com/FangchenKang/ian-xinxi-illustrations.git
+cd ian-xinxi-illustrations
 ```
 
 复制 skill 到 Codex skills 目录：
@@ -127,43 +137,48 @@ cp -R ./ian-xiaohei-illustrations "${CODEX_HOME:-$HOME/.codex}/skills/"
 安装后，在 Codex 里使用：
 
 ```text
-Use $ian-xiaohei-illustrations 为这篇中文文章设计并生成 5 张小黑怪诞正文配图。
+Use $ian-xiaohei-illustrations with character=auto 为这篇中文文章设计并生成几张毛毛 / 康康双角色个人 IP 正文配图。
 ```
 
 ---
 
 ## 怎么用
 
-### 只做配图规划
+### 毛毛单人图
 
 ```text
-Use $ian-xiaohei-illustrations 先不要生图。
-请分析下面这篇文章哪里值得配图，输出 5 张左右的 shot list。
-每张图写清楚：放在哪段后、主题、核心意思、结构类型、小黑在做什么、建议中文标注词。
+Use $ian-xiaohei-illustrations with character=maomao 为下面这篇自然生活类文章生成 3 张毛毛正文配图。
+要求：清新自然、轻学术、柔和生活感。毛毛保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹长裙、白色休闲鞋。
 
 <粘贴文章>
 ```
 
-### 直接生成正文配图
+### 康康单人图
 
 ```text
-Use $ian-xiaohei-illustrations 把下面这篇文章生成 4 张小黑怪诞正文配图。
-要求：16:9 横版、纯白背景、黑色手绘线稿、少量红橙蓝中文手写批注。
+Use $ian-xiaohei-illustrations with character=kangkang 为下面这份方法论内容生成 4 张康康正文配图。
+要求：温和理性、干净学术、适合知识解释。康康保留短黑发、眼镜、蓝色衬衫、黑色长裤、白色鞋子。
 
 <粘贴文章>
 ```
 
-### 为单个概念生成一张图
+### 情侣同框图
 
 ```text
-Use $ian-xiaohei-illustrations 为“信任不是喊出来的，而是一块证据一块证据铺过去”生成一张正文配图。
-画面要怪诞但清爽，小黑必须承担核心动作。
+Use $ian-xiaohei-illustrations with character=couple 为下面这篇共同成长主题文章生成 3 张毛毛 & 康康情侣同框正文配图。
+二人可以一起阅读、一起做笔记、一起讨论、一起调研。关系要温柔自然克制，不要过度甜腻。
+
+<粘贴文章>
 ```
 
-### 去掉图里的标题或错误文字
+### Auto 模式
 
 ```text
-Use $ian-xiaohei-illustrations 帮我编辑这张图，去掉左上角的“流程图”标题，其他内容保持不变。
+Use $ian-xiaohei-illustrations with character=auto 先不要生图。
+请分析下面这篇文章适合用毛毛、康康还是情侣同框，并输出 5 张左右的 shot list。
+每张图写清楚：放在哪段后、主题、核心意思、结构类型、character_mode、selected_character、palette_source、relationship_mode、角色动作、建议中文标注词。
+
+<粘贴文章>
 ```
 
 更多示例见 [examples/prompts.md](examples/prompts.md)。
@@ -172,17 +187,15 @@ Use $ian-xiaohei-illustrations 帮我编辑这张图，去掉左上角的“流�
 
 ## 工作流程
 
-这个 skill 的流程是：
-
-1. 读取文章、Markdown、Notion 内容、截图或用户给的主题
-2. 提炼核心观点、认知转折、流程结构和适合视觉化的段落
-3. 先输出 shot list：每张图只选一个认知锚点
-4. 为每张图选择结构类型：Workflow、系统局部、前后对比、角色状态、概念隐喻、方法分层、地图路线或小漫画分镜
-5. 重新发明一个低科技、怪诞但成立的物理隐喻
-6. 让小黑承担核心动作
-7. 每张图单独调用图像模型生成
-8. 按 QA checklist 检查：白底、留白、小黑动作、中文标注、非 PPT 感、非旧案例复刻
-9. 保存最终 PNG，并报告用途和路径
+1. 读取文章、Markdown、Notion 内容、截图或用户给的主题。
+2. 提炼核心观点、认知转折、流程结构和适合视觉化的段落。
+3. 解析 `character=...`；没有指定时使用 `character=auto`。
+4. 从 `characters/characters.json` 读取角色、服装、配色和禁忌。
+5. 先输出 shot list：每张图只选一个认知锚点。
+6. 为每张图选择结构类型：Workflow、系统局部、前后对比、角色状态、概念隐喻、方法分层、地图路线、小漫画分镜、单人观察或双人协作。
+7. 每张图单独调用图像模型生成。
+8. 按 QA checklist 检查：角色是否正确、服装是否一致、配色是否正确、情侣关系是否克制、是否误回旧风格。
+9. 保存最终 PNG，并报告用途、角色模式和路径。
 
 ---
 
@@ -193,35 +206,40 @@ Use $ian-xiaohei-illustrations 帮我编辑这张图，去掉左上角的“流�
 ├── README.md
 ├── LICENSE
 ├── NOTICE.md
+├── characters/
+│   └── characters.json
 ├── assets/
+│   ├── characters/
+│   │   ├── kangkang.png
+│   │   ├── maomao.png
+│   │   └── maomao_kangkang_couple.png
 │   └── ian-wechat-qr.jpg
 ├── examples/
 │   ├── images/
-│   │   ├── 01-two-breakpoints.png
-│   │   ├── 02-sort-by-purpose.png
-│   │   └── ...
 │   └── prompts.md
 └── ian-xiaohei-illustrations/
     ├── SKILL.md
     ├── agents/
     │   └── openai.yaml
+    ├── characters/
+    │   └── characters.json
     ├── assets/
+    │   ├── characters/
     │   └── examples/
     └── references/
+        ├── characters.md
+        ├── character-routing.md
         ├── style-dna.md
-        ├── xiaohei-ip.md
         ├── composition-patterns.md
         ├── prompt-template.md
         └── qa-checklist.md
 ```
 
-真正需要安装到 Codex 的是子目录：
+真正需要安装到 Codex 的仍是子目录：
 
 ```text
 ian-xiaohei-illustrations/
 ```
-
-根目录的 README、LICENSE、NOTICE 和 examples 是 GitHub 分享文档。
 
 ---
 
@@ -229,50 +247,11 @@ ian-xiaohei-illustrations/
 
 - 图片里的中文文字越短越稳定。
 - 每张图只讲一个核心结构，不要把文章做成说明书。
-- 小黑必须承担核心动作；如果去掉小黑画面仍然完全成立，说明小黑太装饰了。
-- 示例图只用于校准线条密度、留白、颜色克制和小黑参与方式，不要复刻构图。
-- AI 图像模型可能出现错字、幻觉标签、风格漂移或多余标题，生成后需要检查。
+- 角色必须承担表达动作；如果去掉角色画面仍然完全成立，说明角色太装饰。
+- couple 是关系模式，不是第三个独立角色。
+- 情侣同框要自然克制，不要过度甜腻。
 - 如果中文错字严重，优先减少标注词并重生成。
-
----
-
-## 相关项目
-
-- [Ian Handdrawn PPT](https://github.com/helloianneo/ian-handdrawn-ppt) — 中文手绘技术 PPT-style 页面图生成 Skill
-- [Awesome Claude Code Skills](https://github.com/helloianneo/awesome-claude-code-skills) — Claude Code Skills / Agents / Plugins 精选合集
-- [Obsidian + Claude AI Second Brain](https://github.com/helloianneo/obsidian-ai-second-brain) — Obsidian + Claude AI 个人知识库搭建指南
-
----
-
-## 关于作者
-
-**Ian (伊恩)** — 产品设计师 / 一人公司实践者 / AI Builder
-
-用 AI 团队打造一人公司。
-
-- GitHub: [helloianneo](https://github.com/helloianneo)
-- X/Twitter: [@ianneo_ai](https://x.com/ianneo_ai)
-- 网站: [www.ianneo.xyz](https://www.ianneo.xyz)
-- 微信: `ianneoxyz`
-- 邮箱: hello.neoc@gmail.com
-
----
-
-## 继续探索
-
-这套小黑配图 Skill，只是我用 AI 搭建个人生产系统里的一个小工具。
-
-如果你也在用 AI 做内容、知识库、工作流或产品化，可以继续看我的网站：[www.ianneo.xyz](https://www.ianneo.xyz)。
-
-只想先观察，可以关注我的 [X/Twitter](https://x.com/ianneo_ai)。
-
-想了解 Indie Builders Club，加微信：`ianneoxyz`，备注「OPC」。
-
-<p>
-  <img src="assets/ian-wechat-qr.jpg" alt="Ian 微信二维码" width="120">
-</p>
-
-不方便扫码也可以搜索微信：`ianneoxyz`。
+- 后续可以安全改名 skill 目录，但需要同步更新 invocation、README、examples 和安装脚本。
 
 ---
 

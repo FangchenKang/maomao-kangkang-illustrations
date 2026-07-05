@@ -1,83 +1,96 @@
 # Prompt Examples
 
-下面这些 prompt 可以直接复制到 Codex 里使用。
+下面这些 prompt 可以直接复制到 Codex 里使用。当前 skill 目录和调用名仍是 legacy 路径 `$ian-xiaohei-illustrations`，但默认视觉已经切换为毛毛 / 康康双角色个人 IP。
 
-## 只做配图规划
+## character=maomao：自然、阅读、田野、生活、轻学术
 
 ```text
-Use $ian-xiaohei-illustrations 先不要生图。
-请分析下面这篇文章哪里值得配图，输出 5 张左右的 shot list。
+Use $ian-xiaohei-illustrations with character=maomao 为下面这篇中文文章生成 3 张毛毛单人正文配图。
+风格：清新自然、轻学术、柔和生活感。毛毛要保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹长裙、白色休闲鞋。
+主题优先选择阅读、田野观察、生活记录、温柔表达。每张图只讲一个核心结构。
+
+<粘贴文章>
+```
+
+## character=kangkang：方法论、学术汇报、知识解释、研究工作流
+
+```text
+Use $ian-xiaohei-illustrations with character=kangkang 为下面这份方法论内容生成 4 张康康单人正文配图。
+风格：温和理性、干净学术、适合课堂和知识解释。康康要保留短黑发、眼镜、蓝色衬衫、黑色长裤、白色鞋子。
+请把复杂观点拆成可读的图，不要做 PPT 信息图或复杂架构图。
+
+<粘贴文章>
+```
+
+## character=couple：共同学习、共同调研、一起阅读、记录生活
+
+```text
+Use $ian-xiaohei-illustrations with character=couple 为下面这篇关于共同成长的文章生成 3 张毛毛 & 康康情侣同框正文配图。
+二人关系要温柔、自然、克制，可以一起阅读、一起做笔记、一起讨论、一起调研、一起看风景。
+不要过度甜腻，不要偶像剧姿势，不要把 couple 画成第三个角色。
+
+<粘贴文章>
+```
+
+## character=maomao_kangkang：情侣同框别名
+
+```text
+Use $ian-xiaohei-illustrations with character=maomao_kangkang 为“一起把混乱资料整理成可行动计划”生成一张 16:9 正文配图。
+画面中毛毛负责观察和记录，康康负责归纳和解释。二人并肩在书桌前整理资料，关系克制自然。
+```
+
+## character=auto：根据文章内容自动判断角色
+
+```text
+Use $ian-xiaohei-illustrations with character=auto 先不要生图。
+请分析下面这篇文章适合用毛毛、康康还是情侣同框，并输出 5 张左右的 shot list。
 每张图写清楚：
 - 放在哪个段落后
 - 图的主题
 - 核心意思
 - 结构类型
-- 小黑在图里做什么
-- 建议元素
+- character_mode
+- selected_character
+- palette_source
+- relationship_mode
+- 角色在图里承担什么表达动作
 - 建议中文标注词
 
 <粘贴文章>
 ```
 
-## 文章正文配图
+## 单个观点生成一张毛毛图
 
 ```text
-Use $ian-xiaohei-illustrations 把下面这篇文章生成 4 张小黑怪诞正文配图。
-要求：16:9 横版、纯白背景、黑色手绘线稿、少量红橙蓝中文手写批注。
-每张图只讲一个核心结构，不要做 PPT 信息图，不要可爱卡通。
+Use $ian-xiaohei-illustrations with character=maomao 为这个观点生成一张 16:9 正文配图：
 
-<粘贴文章>
+真正的观察不是拍下风景，而是在风景里发现自己的问题。
+
+画面要清新、安静、自然。毛毛拿着笔记本在田野边记录，中文标注最多 5 个。
 ```
 
-## 长文配图策略
+## 单个观点生成一张康康图
 
 ```text
-Use $ian-xiaohei-illustrations 给这篇长文做配图策略。
-不要平均配图，只挑认知锚点：核心判断、输入输出闭环、前后对比、常见坑、承接路径。
-默认 6-8 张，先输出 shot list，不要生成图片。
+Use $ian-xiaohei-illustrations with character=kangkang 为这个观点生成一张 16:9 正文配图：
 
-<粘贴文章>
-```
+方法论不是答案，而是把混乱问题稳定拆开的工具。
 
-## 单个观点生成一张图
-
-```text
-Use $ian-xiaohei-illustrations 为这个观点生成一张 16:9 正文配图：
-
-信任不是喊出来的，而是一块证据一块证据铺过去。
-
-画面要怪诞但清爽，小黑必须承担核心动作。
-中文标注最多 5 个，短一点。
-```
-
-## 工作流主题
-
-```text
-Use $ian-xiaohei-illustrations 为“把一条原始素材加工成流量、信任、转化三种内容”生成一张图。
-不要画正式流程图，不要复刻一鱼多吃旧案例。
-请重新发明一个新的低科技隐喻，让小黑参与核心动作。
+画面要温和理性、轻学术。康康在白板前拆解问题，中文标注短一点。
 ```
 
 ## 改图：去掉标题
 
 ```text
 Use $ian-xiaohei-illustrations 帮我编辑这张图。
-去掉左上角的“Workflow / 流程图”标题和下划线，其他内容保持不变。
+去掉左上角的“流程图 / Workflow”标题和下划线，其他内容保持不变。
 不要新增任何文字或物件。
 ```
 
-## 改图：增强小黑参与感
+## 改图：增强角色一致性
 
 ```text
-Use $ian-xiaohei-illustrations 这张图方向对，但小黑有点像装饰。
-请保持核心意思不变，重生成一版：让小黑成为真正推动结构运转的人。
-画面更怪一点，但仍然纯白、清爽、少字。
-```
-
-## 生成一组风格样片
-
-```text
-Use $ian-xiaohei-illustrations 输出 5 个不同主题的小黑正文配图效果。
-主题分别覆盖：信息过载、产品验证、内容复利、一人公司、信任建立。
-每张单独生成，不要拼成一张。
+Use $ian-xiaohei-illustrations 这张图方向对，但角色不够像设定图。
+请保持核心意思不变，重生成一版：毛毛要保留侧编发、薄荷蓝上衣、蓝白格纹裙；康康要保留眼镜、蓝衬衫、黑长裤。
+配色必须来自所选角色，不要回到旧黑色怪物风格。
 ```
