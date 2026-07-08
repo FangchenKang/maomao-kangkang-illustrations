@@ -48,6 +48,16 @@
 
 同框配色融合毛毛的薄荷蓝 / 天空蓝 / 奶油色与康康的柔和蓝 / 深灰黑 / 白色。不要回到旧小黑黑色主体或旧红橙蓝批注体系。
 
+## Q 版与轻 Q 版
+
+`character_render_mode=chibi` 或 `mixed` 只改变人物比例和亲和感，不改变角色身份或解释任务。
+
+- 毛毛 Q 版仍保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹裙、白色休闲鞋。
+- 康康 Q 版仍保留眼镜、蓝色衬衫、黑色长裤、白色鞋子。
+- Q 版适合双人协作、轻教学、方法入门和公众号配图。
+- 即便使用 Q 版，画面仍必须有主观点、主解释装置和模块，不能变成纯可爱贴纸图。
+- 双人 Q 版推荐分工：毛毛采集、整理、递送、标注、连接经验细节；康康校准、分析、分层、判断、搭建框架。
+
 ## 参考图资产
 
 角色基础图位于 `assets/characters/`：
@@ -68,6 +78,7 @@
 - `assets/references/couple/couple_fieldwork_together.png`：情侣同框调研场景。
 - `assets/references/examples/couple_article_illustration_sample.png`：正文配图最终效果样例。
 - `assets/references/examples/maomao_kangkang_5_scene_reference.png`：用户提供的五场景总览参考图，覆盖毛毛、康康和情侣同框的典型使用场景。
+- `assets/references/examples/hypothesis_testing_poster.png`：高信息密度教育海报型参考图，重点参考其结构方法：明确主观点、主解释装置、多个信息支点、角色参与但不喧宾夺主。
 
 使用参考图时，只选择与当前 `character` 和文章场景最相关的 1-2 张作为校准，不要把参考图当成必须复刻的构图模板。
 
