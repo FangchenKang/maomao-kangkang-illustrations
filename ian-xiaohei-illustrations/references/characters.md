@@ -50,13 +50,40 @@
 
 ## Q 版与轻 Q 版
 
-`character_render_mode=chibi` 或 `mixed` 只改变人物比例和亲和感，不改变角色身份或解释任务。
+`character_render_mode=chibi` 或 `mixed` 只改变人物比例、轮廓和亲和感，不改变角色身份或解释任务。`normal` 仍是默认；`auto` 只有在用户明确说 Q版、可爱一点、萌一点、轻漫画、小剧场、卡通一点、更亲和、漫画风或分镜感时才解析为 `chibi`。
 
+- Q 版使用约 2.5-4 头身，头部更大、四肢更短、脸型与五官更圆润、表情更明显。
+- Q 版不是普通人物缩小版，也不是 generic cute mascot。
 - 毛毛 Q 版仍保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹裙、白色休闲鞋。
 - 康康 Q 版仍保留眼镜、蓝色衬衫、黑色长裤、白色鞋子。
-- Q 版适合双人协作、轻教学、方法入门和公众号配图。
-- 即便使用 Q 版，画面仍必须有主观点、主解释装置和模块，不能变成纯可爱贴纸图。
+- Q 版适合角色/IP 展示、双人协作、轻教学、方法入门、高信息密度观点图和生活化类比漫画。
+- `detailed + chibi` 仍必须有主观点、主解释装置、3-5 个支点和结论区。
+- `comic + chibi` 仍必须有动作推进和少量对白。
+- `analogy_comic + chibi` 仍必须有生活场景、误判、纠正、对白和最后点题。
 - 双人 Q 版推荐分工：毛毛采集、整理、递送、标注、连接经验细节；康康校准、分析、分层、判断、搭建框架。
+- couple Q 版必须体现共同完成任务或共同面对情境，不要只做甜蜜摆拍。
+
+## Q 版参考图校准说明
+
+以下参考图是正式成功样例。它们用于校准方法，不是复刻模板：
+
+- `assets/references/chibi/chibi_couple_ip_sheet.png`：双角色 Q 版 IP 设定。重点学习角色全身比例、表情变化、基础服装、联合配色和情侣身份；不要复制原图排版。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing.png`：Q 版高信息密度观点图。重点学习 Q 版角色如何缩小为功能性行动者，同时保留主观点、主装置、模块和输出区。
+- `assets/references/chibi/chibi_analogy_comic_authentication_story.png`：Q 版生活化类比漫画。重点学习角色如何在具体日常场景中经历误判、检查、揭示和点题；不要复制原商品或对白。
+
+已通过真实出图验收的 final 样例：
+
+- `assets/references/chibi/chibi_couple_ip_sheet_final.png`：双角色 Q 版身份与服装保真校准。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing_final.png`：Q 版高信息密度观点图旗舰样例。
+- `assets/references/chibi/chibi_type_ii_error_analogy_comic_final.png`：Q 版 analogy_comic 角色与分镜保真样例。
+
+只学习这些图的角色保真、短头身比例、协作关系与表达方法，不机械复制构图。
+
+共同校准原则：
+
+- 毛毛与康康在缩短头身后仍必须一眼可识别。
+- 可爱感来自圆润比例、表情和动作节奏，不来自删除服装细节或夸张幼态。
+- Q 版人物服务 IP 识别、知识结构或故事推进，不能只负责装饰。
 
 ## 参考图资产
 
@@ -79,6 +106,9 @@
 - `assets/references/examples/couple_article_illustration_sample.png`：正文配图最终效果样例。
 - `assets/references/examples/maomao_kangkang_5_scene_reference.png`：用户提供的五场景总览参考图，覆盖毛毛、康康和情侣同框的典型使用场景。
 - `assets/references/examples/hypothesis_testing_poster.png`：高信息密度教育海报型参考图，重点参考其结构方法：明确主观点、主解释装置、多个信息支点、角色参与但不喧宾夺主。
+- `assets/references/chibi/chibi_couple_ip_sheet.png`：双角色 Q 版 IP 设定校准。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing.png`：Q 版高信息密度观点图校准。
+- `assets/references/chibi/chibi_analogy_comic_authentication_story.png`：Q 版生活化类比漫画校准。
 
 使用参考图时，只选择与当前 `character` 和文章场景最相关的 1-2 张作为校准，不要把参考图当成必须复刻的构图模板。
 

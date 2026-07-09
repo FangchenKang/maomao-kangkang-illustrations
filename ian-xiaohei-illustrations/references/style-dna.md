@@ -8,6 +8,7 @@
 
 - 16:9 横版正文配图。
 - 默认角色由 `character=auto` 选择，或按用户显式的 `character=maomao|kangkang|couple|maomao_kangkang` 执行。
+- 默认渲染模式是 `character_render_mode=normal`；`chibi` 是并列能力，不覆盖 normal。
 - 明确支持 `character=maomao`、`character=kangkang`、`character=couple`、`character=maomao_kangkang`、`character=auto`。
 - 所有角色外貌、服装、元素和配色以 `characters/characters.json` 为准。
 - 画风是 clean anime line art with soft pastel or modern shading。
@@ -71,9 +72,44 @@
 
 这两张样例的参考价值在于：有明确 `thesis_statement`、有主解释装置、有 3-5 个支撑模块、有综合判断区、有 couple + chibi 协作分工，并且图像服务于正文观点表达，而不是角色摆拍。
 
-## Q 版协作
+## Q 版视觉 DNA
 
-`character_render_mode=chibi` 适合双人协作、轻教学、方法入门和公众号配图。Q 版可以更可爱，但必须保留解释结构、模块和观点。毛毛保留侧编发或侧马尾、薄荷蓝上衣、蓝白格纹裙；康康保留眼镜、蓝衬衫、黑裤、白鞋。不要变成纯可爱贴纸图。
+`character_render_mode=chibi` 是“保留结构解释力的萌系表达模式”，不是幼稚贴纸风或信息弱化模式。
+
+人物比例与造型：
+
+- 采用约 2.5-4 头身，头部更大、四肢更短、轮廓和五官更圆润。
+- 表情比 normal 更明显，但避免婴儿化、过度变形和表情包式夸张。
+- 不能只是把 normal 人物整体缩小；头身、手脚、脸型和动作节奏都要体现 Q 版语言。
+
+身份保真：
+
+- 毛毛保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹裙、白鞋、温柔明亮气质。
+- 康康保留短黑发、眼镜、蓝衬衫、黑裤、白鞋、理性温和气质。
+- couple 不做甜腻摆拍；正文图中二人共同操作、整理、判断或面对一个小情境。角色设定图可以展示自然牵手或陪伴，但仍以身份校准为主。
+
+不同输出模式：
+
+- Q 版角色设定图：展示全身基本造型、2-4 个表情、联合配色、身份说明和克制互动。
+- `detailed + chibi`：人物更亲和，但主观点、主装置、3-5 个支点和结论输出区完整保留。
+- `comic + chibi`：保留动作推进、场景变化和少量对白，不做无脑卖萌图。
+- `analogy_comic + chibi`：保留生活情境、误判、纠正、自然对白和最后点题，不做普通情侣日常。
+
+## Q 版参考图校准
+
+三张正式参考图用于抽取结构方法和风格语言，不机械复制画面：
+
+- `assets/references/chibi/chibi_couple_ip_sheet.png`：校准双角色 Q 版 IP 设定图。学习短头身、圆润五官、全身造型、表情组、联合配色和双人身份关系。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing.png`：校准 Q 版高信息密度观点图。学习“明确观点 + 主装置 + 3-5 个支点 + 输出区 + 小型功能角色”的层级。
+- `assets/references/chibi/chibi_analogy_comic_authentication_story.png`：校准 Q 版生活化类比漫画。学习具体场景、四格推进、误判、揭示、自然对白和最后点题。
+
+当前已通过真实出图验收的 final 样例：
+
+- `assets/references/chibi/chibi_couple_ip_sheet_final.png`：毛毛 / 康康 Q 版双角色 IP 身份校准样例。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing_final.png`：当前 Q 版能力旗舰样例，证明 chibi 是表达亲和化而不是信息弱化。
+- `assets/references/chibi/chibi_type_ii_error_analogy_comic_final.png`：Q 版生活化类比漫画样例，完整展示误判—纠正—点题。
+
+这些样例用于学习结构方法、角色保真、Q 版比例和表达逻辑，不用于机械复制画面。
 
 ## 绝对不要
 
@@ -83,7 +119,7 @@
 - 不要商业海报、PPT 信息图、课程课件、复杂架构图。
 - 不要把高信息密度解释图做成杂乱 PPT；必须保留清晰主观点、主装置和模块层级。
 - 不要真实 App 截图或科技感 UI。
-- 不要儿童卡通、夸张表情包、过度搞笑变形。
+- 不要无辨识度的幼儿卡通、夸张表情包或过度搞笑变形；明确的 chibi 模式按本文件 Q 版规则执行。
 - 不要把 Q 版双人协作画成纯贴纸或表情包。
 - 不要把 couple 画成第三个角色。
 - 不要情侣过度甜腻、偶像剧姿势、过度亲密或戏剧化恋爱漫画。

@@ -1,5 +1,35 @@
 # QA Checklist
 
+先确认 `output_mode`，再应用对应检查：
+
+- `detailed`：检查主观点、主装置、3-5 个支点和结论区。
+- `comic`：检查动作、转折、短对白和低文字密度。
+- `analogy_comic`：检查生活场景、误判、纠正、分镜推进、概念映射和最后点题。
+
+所有模式都必须有明确判断，但不强迫 `analogy_comic` 在开头展示完整 `thesis_statement`；它可以在最后一格通过 `final_takeaway` 点破。不要用高信息密度模块数量否定一则叙事完整的类比漫画。
+
+## Q 版校验
+
+仅在解析结果为 `character_render_mode=chibi` 或 `mixed` 时应用：
+
+- 是否真的使用约 2.5-4 头身、较大头部、较短四肢和圆润五官，而不是把普通人物缩小。
+- 毛毛是否仍能凭侧编发/侧马尾、薄荷蓝上衣、蓝白格纹裙和白鞋识别。
+- 康康是否仍能凭短黑发、眼镜、蓝衬衫、黑裤和白鞋识别。
+- 二人的气质是否仍是温柔明亮与理性温和，而不是 generic cute mascot。
+- Q 版是否保留原本的知识结构或故事结构。
+- `detailed + chibi` 是否仍有明确观点、主装置、3-5 个模块和输出区。
+- `comic + chibi` 是否仍有动作推进、场景变化和少量自然对白。
+- `analogy_comic + chibi` 是否仍有生活情境、误判、纠正、对白和最后点题。
+- Q 版角色设定图是否展示基本造型、表情、配色和关系，而不是只有两个头像。
+- couple 是否共同完成解释动作或面对一个小情境，而不是甜腻摆拍。
+- 是否变成只有可爱、没有内容；如果是，判定不合格。
+- 是否因为人物过大导致主装置、故事动作、模块或标签不可读；如果是，判定不合格。
+- 是否过度幼态、婴儿化、表情包化或信息混乱；如果是，判定不合格。
+
+Q 版是表达亲和化，不是信息弱化。不得降低所选 `output_mode` 的必过项。
+
+Q 版角色设定图属于特殊交付物，不应用“正文图必须有主装置”的检查；改查全身造型、表情、配色、身份说明和关系互动是否完整。
+
 ## 观点强度必过项
 
 - 这张图是否能用一句话概括其核心观点。
@@ -16,6 +46,32 @@
 - 如果信息量太低，无法支撑正文段落理解，判定为不合格。
 
 低信息量、无观点句、无结论区、只有概念标签、只有角色可爱感，都不能通过最终 QA。高信息密度观点图默认至少包含：1 个 `thesis_statement`、1 个主装置、3-5 个 `supporting_points`、1 个结论/输出模块、1 组角色解释动作；缺少其中两项以上，视为信息不足，不建议输出。
+
+以上数量下限针对 `detailed` 高信息密度模式。`analogy_comic` 改用下方的叙事完整性标准。
+
+## 生活类比漫画检查
+
+- 是否真的有一个具体生活场景，而不是空泛抽象背景。
+- 是否真的有情节推进，而不是几格重复摆拍。
+- 是否存在 `mistaken_judgment`，即误判、误解或草率行动。
+- 是否存在 `correction_or_reveal`，即纠正、揭示或后果。
+- 是否使用 2-4 格，并且每格承担不同叙事功能。
+- 最后一格是否有清楚、简短的 `final_takeaway`。
+- `dialogue_lines` 是否短小自然，像人会说的话，而不是课本定义。
+- 每格对白是否尽量不超过两句。
+- 对白可以有轻微幽默、吐槽、惊讶或顿悟，但是否保持概念准确。
+- `analogy_mapping` 是否在 shot list 中清楚列出。
+- 生活情节和抽象概念的映射是否前后一致。
+- 读者看完后能否自然明白这对应哪个抽象概念。
+- 是否避免变成普通情侣小剧场。
+- 是否避免只有可爱角色、没有概念映射。
+- 是否避免对统计学概念做出错误类比。
+- 一类错误是否明确为“原假设为真却被错误拒绝/把本来没问题的当成有问题”。
+- 二类错误是否明确为“问题真实存在却没有拒绝原假设/把本来有问题的当成没问题”。
+- 使用真假商品时，是否先固定 `H0`、阳性判断、真货和假货的对应含义，且没有中途换义。
+- 如果删掉最后一句点题，前面剧情是否仍能大致支撑理解；如果完全不能，说明情节太弱。
+
+没有生活类比、没有误判、没有纠正、没有分镜推进或没有点题的图，不通过 `analogy_comic` QA。
 
 ## 概念优先必过项
 
@@ -46,12 +102,14 @@
 
 - 是 16:9 横版。
 - 已正确解析 `character=maomao|kangkang|couple|maomao_kangkang|auto`。
+- 已正确解析 `character_render_mode=normal|chibi|mixed|auto`；用户未指定且没有 Q 版触发词时默认为 `normal`。
 - 明确支持 `character=maomao`、`character=kangkang`、`character=couple`、`character=maomao_kangkang`、`character=auto`。
 - `character=auto` 的选择理由符合 `references/character-routing.md`。
 - 角色外貌、服装、元素和配色符合 `characters/characters.json`。
 - 画面是清新、干净、动漫手绘、轻学术正文配图。
 - 一张图只讲一个核心结构。
 - 中文标注少、短、能读。
+- `analogy_comic` 的对白短、自然、可读，文字密度默认 low。
 - 高信息密度模式可以有主观点句、3-5 个模块和简短说明，但文字层级必须清楚。
 - 配色来自所选角色或 couple 联合配色。
 - 没有默认回到旧小黑、黑色实心怪物或旧红橙蓝批注体系。
@@ -94,6 +152,13 @@
 - 高信息密度教育海报型配图可参考 `assets/references/examples/hypothesis_testing_poster.png` 的结构方法：一句明确观点、一个主解释装置、多个信息支点、角色参与但不喧宾夺主。不要机械复制构图。
 - `assets/references/examples/couple_chibi_hypothesis_testing_v1.png` 是第一张通过验收的高信息密度 couple + chibi 方向样例，可用于检查主观点、主装置、支撑模块、综合判断区和双人协作是否同时成立。
 - `assets/references/examples/couple_chibi_hypothesis_testing_v2.png` 是中文逻辑标签精修版推荐样例，尤其用于校准“不拒绝 H0”应表述为“未发现显著证据 / 当前证据不足以拒绝 H0”，避免写成“支持备择假设”。
+- `assets/references/chibi/chibi_couple_ip_sheet.png` 用于校准双角色 Q 版 IP 设定图。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing.png` 用于校准 Q 版高信息密度观点图。
+- `assets/references/chibi/chibi_analogy_comic_authentication_story.png` 用于校准 Q 版生活化类比漫画。
+- `assets/references/chibi/chibi_couple_ip_sheet_final.png` 是已验收的 Q 版双角色 IP 身份校准样例。
+- `assets/references/chibi/chibi_high_density_hypothesis_testing_final.png` 是当前 Q 版能力旗舰样例，用于检查 chibi 是否保留观点、装置、模块和输出区。
+- `assets/references/chibi/chibi_type_ii_error_analogy_comic_final.png` 是已验收的 Q 版类比漫画样例，用于检查误判—纠正—点题是否完整。
+- final 样例只校准结构方法、角色保真、Q 版比例和表达逻辑，不要求机械复制。
 - 参考 v1/v2 时，重点看它们如何服务正文观点表达：明确 `thesis_statement`、主解释装置、3-5 个支撑模块、综合判断区、couple + chibi 协作分工，而不是人物摆拍。
 - 参考图只用于校准角色、场景、配色和关系氛围，不要求复刻构图；不能用参考图里的站姿或人物中心感替代概念结构。
 
@@ -122,6 +187,11 @@
 - 高饱和霓虹、暗黑、赛博、商业海报感。
 - 旧小黑、黑色实心怪物、旧黑白红橙蓝批注体系重新出现。
 - 中文错字严重或标注不可读。
+- `analogy_comic` 没有生活场景，只把抽象概念拆成几张贴纸。
+- 多格画面只是重复人物表情或姿势，没有故事推进。
+- 漫画对白像在朗读课本定义。
+- 最后一格没有把生活故事映射回抽象概念。
+- 真假商品、疾病、警报等类比中前后交换了“真/假”“有问题/无问题”的统计含义。
 
 ## 迭代方法
 
@@ -138,6 +208,9 @@
 - 太 PPT：去掉标题、边框、整齐网格和过多箭头，改成轻生活/轻学术物件结构。
 - 情侣太甜：改成共同修补、共同整理、共同转换或共同显影。
 - 文字错：优先局部编辑；错得多就重生成并减少标注数量。
+- 漫画没故事：重写 `mistaken_judgment` 和 `correction_or_reveal`，再拆分镜。
+- 类比不准：先固定 `H0`、真实状态、观察判断和错误类型，再重写 `analogy_mapping`。
+- 对白太硬：保留概念关系，把定义句改成角色在当下场景会说的短话。
 
 ## 交付判断
 
