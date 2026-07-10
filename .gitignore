@@ -12,3 +12,6 @@ dist/
 
 # Logs
 *.log
+
+# Local real-article editorial tests
+wechat-editorial-layout/test-output/

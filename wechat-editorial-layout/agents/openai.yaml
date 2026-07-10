@@ -1,0 +1,6 @@
+interface:
+  display_name: "微信公众号纯文字排版"
+  short_description: "识别中文长文结构并输出克制的微信公众号 Markdown、内联样式 HTML 与本地预览"
+  default_prompt: "Use $wechat-editorial-layout with theme=renwu-editorial, layout_density=airy, heading_style=editorial, pull_quotes=auto, paragraph_polish=light, output_format=both, preserve_wording=true, preview=true，为下面这篇文章做纯文字排版。先识别结构并标记编辑新增标题与重点引语，再输出 Markdown、微信兼容 HTML 和本地预览；不要生成图片，不要发布。"
+policy:
+  allow_implicit_invocation: true
