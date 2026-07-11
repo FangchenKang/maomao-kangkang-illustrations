@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "article": {
+    "slug": "evidence-chain-demo",
+    "title": "从一张维修单到一条证据链",
+    "original_file": "original.txt",
+    "original_character_count": 1001,
+    "original_sha256": "8d13741add25b0edaafab4d864f0eb735b91cd825de4253d3f58a2bd790a95ff"
+  },
+  "parameters": {
+    "theme": "academic-editorial",
+    "layout_density": "airy",
+    "heading_style": "editorial",
+    "paragraph_polish": "light",
+    "preserve_wording": true,
+    "illustrations": "auto",
+    "image_count": 3,
+    "character": "auto",
+    "character_render_mode": "chibi",
+    "output_mode": "auto",
+    "workflow_mode": "auto",
+    "delivery_mode": "copy_page",
+    "preview": true,
+    "output_format": "both"
+  },
+  "dependencies": {
+    "wechat_editorial_layout": "available",
+    "ian_xiaohei_illustrations": "available",
+    "image_tool": "unavailable_in_local_script_test"
+  },
+  "render_policy": {
+    "global_character_render_mode": "chibi",
+    "render_mode_source": "default_policy",
+    "render_mode_reason": "公众号正文配图默认采用统一Q版风格",
+    "allow_per_image_override": false
+  },
+  "workflow": {
+    "status": "running",
+    "layout_status": "complete",
+    "illustration_plan_status": "complete",
+    "illustration_generation_status": "placeholder_fallback",
+    "assembly_status": "pending",
+    "copy_page_status": "pending",
+    "qa_status": "pending",
+    "text_delivery_preserved_on_image_failure": true
+  },
+  "image_count": 3,
+  "files": {
+    "editing_report": "editing-report.md",
+    "layout_markdown": "layout.md",
+    "layout_html": "layout.html",
+    "illustration_plan": "illustration-plan.json",
+    "image_manifest": "image-manifest.md",
+    "final_markdown": "final-article.md",
+    "final_html": "final-wechat.html",
+    "copy_page": "copy-wechat.html",
+    "qa_report": "qa-report.md"
+  }
+}

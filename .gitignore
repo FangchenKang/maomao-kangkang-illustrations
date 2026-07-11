@@ -4,7 +4,9 @@ Thumbs.db
 # Local generated outputs
 generated/
 outputs/
+output/
 dist/
+skill-packages/
 
 # Local editor files
 .idea/
