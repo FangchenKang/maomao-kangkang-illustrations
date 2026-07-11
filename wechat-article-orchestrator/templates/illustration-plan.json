@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "article_slug": "",
+  "global_character_render_mode": "chibi",
+  "render_mode_source": "default_policy",
+  "render_mode_reason": "公众号正文配图默认采用统一Q版风格",
+  "allow_per_image_override": false,
+  "image_tool_available": false,
+  "fallback_policy": "retry_once_then_placeholder_without_blocking_text_delivery",
+  "images": [
+    {
+      "image_id": "img-01",
+      "file_name": "01-short-name.png",
+      "insertion_after_heading": "",
+      "text_anchor": "",
+      "source_excerpt": "",
+      "illustration_goal": "",
+      "thesis_statement": "",
+      "selected_character": "kangkang",
+      "global_character_render_mode": "chibi",
+      "image_character_render_mode": "chibi",
+      "selected_output_mode": "detailed",
+      "aspect_ratio": "16:9",
+      "caption": "",
+      "reason_for_inclusion": "",
+      "explicit_user_render_override": "",
+      "skill_invocation": "Use $ian-xiaohei-illustrations with character=kangkang and character_render_mode=chibi and output_mode=detailed ...",
+      "generation_status": "planned",
+      "generated_path": "",
+      "qa_status": "pending",
+      "failure_reason": ""
+    }
+  ]
+}

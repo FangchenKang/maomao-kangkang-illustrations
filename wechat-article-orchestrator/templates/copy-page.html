@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ARTICLE_TITLE}} · 复制到微信公众号</title>
+</head>
+<body style="margin:0;background:#EEF1F2;color:#263238;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
+  <header style="position:sticky;top:0;z-index:10;padding:14px 18px;background:#FFFFFF;border-bottom:1px solid #D9DFE2;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:920px;margin:0 auto;">
+      <div>
+        <strong style="display:block;font-size:16px;line-height:1.5;">{{ARTICLE_TITLE}}</strong>
+        <span style="color:#69777F;font-size:12px;line-height:1.5;">复制按钮只复制下方 article-body 富文本</span>
+      </div>
+      <button id="copy-wechat-format" type="button" style="padding:10px 16px;border:0;border-radius:6px;background:#356F8D;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;">复制公众号格式</button>
+    </div>
+    <p id="copy-status" role="status" aria-live="polite" style="max-width:920px;margin:8px auto 0;color:#4C6B79;font-size:13px;line-height:1.6;"></p>
+  </header>
+
+  <aside style="box-sizing:border-box;max-width:677px;margin:20px auto 0;padding:14px 18px;background:#FFF8EC;border-left:3px solid #C9A868;color:#665A43;font-size:13px;line-height:1.75;">
+    <strong style="font-weight:700;">图片说明</strong><br>
+    {{IMAGE_GUIDE}}
+  </aside>
+
+  <main id="article-body" data-copy-scope="article-only" style="box-sizing:border-box;max-width:677px;margin:20px auto 48px;background:#FFFFFF;">
+{{ARTICLE_BODY}}
+  </main>
+
+  <script>
+    (function () {
+      const button = document.getElementById("copy-wechat-format");
+      const status = document.getElementById("copy-status");
+      const article = document.getElementById("article-body");
+
+      function setStatus(message, ok) {
+        status.textContent = message;
+        status.style.color = ok ? "#2E7354" : "#9A3F36";
+      }
+
+      function fallbackCopy() {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(article);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const copied = document.execCommand("copy");
+        selection.removeAllRanges();
+        if (!copied) {
+          throw new Error("浏览器未允许选区复制");
+        }
+      }
+
+      async function copyArticleBody() {
+        const richHtml = article.innerHTML;
+        const plainText = article.innerText;
+        try {
+          if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+            const item = new ClipboardItem({
+              "text/html": new Blob([richHtml], { type: "text/html" }),
+              "text/plain": new Blob([plainText], { type: "text/plain" })
+            });
+            await navigator.clipboard.write([item]);
+            setStatus("已复制正文富文本，可粘贴到微信公众号编辑器。", true);
+          } else {
+            fallbackCopy();
+            setStatus("已使用兼容模式复制正文，请粘贴后检查格式。", true);
+          }
+        } catch (error) {
+          try {
+            fallbackCopy();
+            setStatus("已使用兼容模式复制正文，请粘贴后检查格式。", true);
+          } catch (fallbackError) {
+            setStatus("复制失败，请使用本地 HTTP 预览后重试，或手动选择正文。", false);
+          }
+        }
+      }
+
+      button.addEventListener("click", copyArticleBody);
+    }());
+  </script>
+</body>
+</html>
