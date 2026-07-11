@@ -78,7 +78,7 @@ received
 逐图显式调用：
 
 ```text
-Use $ian-xiaohei-illustrations with
+Use $maomao-kangkang-illustrations with
 character=<selected_character>
 character_render_mode=<global_character_render_mode>
 output_mode=<selected_output_mode>

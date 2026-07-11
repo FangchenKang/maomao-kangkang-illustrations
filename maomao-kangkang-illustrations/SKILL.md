@@ -1,5 +1,5 @@
 ---
-name: ian-xiaohei-illustrations
+name: maomao-kangkang-illustrations
 description: 生成毛毛 / 康康双角色个人 IP 的中文正文配图、高信息密度观点解释图、教学海报型配图、结构化论证图、生活化类比分镜漫画和 Q 版角色设定图。用于中文文章、帖子、博客、Notion 文档、方法论、统计推断、回归、研究设计、政策工具、机制分析、理论框架、流程、结构、状态、隐喻、观点或抽象概念的清新动漫风配图、文章插图、shot list、2-4 格生活漫画、角色选择、output_mode=detailed|comic|analogy_comic|auto、character=maomao|kangkang|couple|maomao_kangkang|auto、character_render_mode=normal|chibi|mixed|auto，以及用户要求 Q版、可爱一点、萌一点、轻漫画、小剧场、卡通一点、更亲和、漫画风或分镜感的任务；默认 character=auto、character_render_mode=normal。
 ---
 
@@ -41,7 +41,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 2. `detailed + chibi`：让复杂知识更亲和，但仍保留主观点、主装置、3-5 个支点和结论输出区。
 3. `comic/analogy_comic + chibi`：使用更圆润的角色推进动作或生活情节，但仍保留对白、转折、误判、纠正和点题。
 
-默认角色不再是旧小黑形象。默认使用 `character=auto`：
+默认角色体系只包含毛毛、康康及二人同框关系模式。默认使用 `character=auto`：
 
 - 毛毛：适合自然、生活、阅读、田野、治愈、柔和表达、轻学术、文艺观察。
 - 康康：适合知识解释、方法论、课堂、学术汇报、公共议题、研究工作流、理性表达。
@@ -130,7 +130,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `character_render_mode=auto`：没有 Q 版触发词时解析为 `normal`；出现明确触发词时解析为 `chibi`。
 - `character_render_mode=mixed`：主图正常比例，小模块或角落使用 Q 版。
 
-如果用户没有指定，按 `references/character-routing.md` 选择。每张图都要从 `characters/characters.json` 注入对应角色的外貌、服装、签名元素、配色、适用场景和禁止项。禁止默认回到旧小黑、黑色实心怪物或旧红橙蓝批注体系。
+如果用户没有指定，按 `references/character-routing.md` 选择。每张图都要从 `characters/characters.json` 注入对应角色的外貌、服装、签名元素、配色、适用场景和禁止项。禁止回到旧黑色实心怪物或旧红橙蓝批注体系。
 
 角色的功能是推动、拆解、连接、校准、标注或整理视觉隐喻。默认 `character_weight` 不超过画面视觉重量的 20%-30%，不能压过概念结构。
 
@@ -197,7 +197,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - 大量留白
 - 视觉中心是主观点、主解释装置、模块关系或问题结构
 - 角色必须用动作参与结构，不能只是站桩、讲课或摆拍
-- 禁止空洞站桩、只剩可爱角色、信息太少、无明确观点句、只有概念标签没有判断、只有结构没有结论、普通讲课照、人物居中摆拍、霓虹赛博、暗黑风、旧小黑风格
+- 禁止空洞站桩、只剩可爱角色、信息太少、无明确观点句、只有概念标签没有判断、只有结构没有结论、普通讲课照、人物居中摆拍、霓虹赛博、暗黑风、旧黑色怪物风格
 
 `analogy_comic` 提示词必须包含：
 
@@ -248,7 +248,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - couple 被当成第三个独立人物
 - 情侣同框没有共同完成解释动作，或过度甜腻、姿势太戏剧化
 - 配色没有来自所选角色
-- 画面回到旧小黑、黑色实心怪物或旧红橙蓝批注体系
+- 画面回到旧黑色实心怪物或旧红橙蓝批注体系
 - 画面太满、太像 PPT、中文太多或错字严重
 - `analogy_comic` 只有几格可爱角色，没有生活类比、误判、纠正或最后点题
 - 生活类比与抽象概念对应错误，尤其混淆一类错误和二类错误
@@ -288,4 +288,4 @@ assets/characters/maomao_kangkang_couple.png
 - 保存路径
 - 哪些图最稳，哪些图是可选
 
-目录名 `ian-xiaohei-illustrations/` 暂时保留为 legacy 安装路径；这不代表默认角色仍是小黑。默认视觉和 prompt 已切换为毛毛 / 康康双角色个人 IP。
+规范目录名、Skill 名和调用名均为 `maomao-kangkang-illustrations`。默认视觉和 prompt 使用毛毛 / 康康双角色个人 IP。

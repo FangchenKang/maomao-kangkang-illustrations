@@ -8,7 +8,7 @@
 - 康康参考图：`assets/references/kangkang/`
 - 情侣同框参考图：`assets/references/couple/`
 - 正文配图样例：`assets/references/examples/`
-- Skill 内部镜像：`ian-xiaohei-illustrations/assets/references/`
+- Skill 内部镜像：`maomao-kangkang-illustrations/assets/references/`
 
 ## 9 张参考图
 

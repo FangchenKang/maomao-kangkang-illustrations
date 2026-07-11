@@ -15,7 +15,7 @@ Maomao / Kangkang Illustrations 是一个 Codex Skill，用来指导 AI Agent �
 当前安装目录仍保留为：
 
 ```text
-ian-xiaohei-illustrations/
+maomao-kangkang-illustrations/
 ```
 
 这是 legacy 安装路径，保留它是为了不破坏现有本地引用。默认角色、默认配色、默认 prompt 和 QA 已经切换为毛毛 / 康康体系。
@@ -57,16 +57,16 @@ assets/characters/maomao_kangkang_couple.png
 Skill 安装目录内也保留一份：
 
 ```text
-ian-xiaohei-illustrations/assets/characters/kangkang.png
-ian-xiaohei-illustrations/assets/characters/maomao.png
-ian-xiaohei-illustrations/assets/characters/maomao_kangkang_couple.png
+maomao-kangkang-illustrations/assets/characters/kangkang.png
+maomao-kangkang-illustrations/assets/characters/maomao.png
+maomao-kangkang-illustrations/assets/characters/maomao_kangkang_couple.png
 ```
 
 统一角色配置：
 
 ```text
 characters/characters.json
-ian-xiaohei-illustrations/characters/characters.json
+maomao-kangkang-illustrations/characters/characters.json
 ```
 
 已通过验收的 Q 版参考图位于 `assets/references/chibi/`：`chibi_couple_ip_sheet_final.png` 校准双角色 IP 身份，`chibi_high_density_hypothesis_testing_final.png` 是 Q 版能力旗舰样例，`chibi_type_ii_error_analogy_comic_final.png` 校准生活化类比漫画。它们用于学习结构方法、角色保真、Q 版比例和表达逻辑，不用于机械复制。
@@ -116,7 +116,7 @@ ian-xiaohei-illustrations/characters/characters.json
 - 一张图只表达一个核心动作、结构、状态或隐喻。
 - 角色必须参与核心表达动作，不能只是装饰。
 - 禁止高饱和霓虹、暗黑风、赛博风、复杂架构图、PPT 感。
-- 旧小黑黑色主体和旧红橙蓝批注体系仅作为 legacy attribution，不再作为默认生成风格。
+- 旧黑色怪物主体和旧红橙蓝批注体系仅作为历史风格说明，不再作为默认生成风格。
 
 ---
 
@@ -133,13 +133,13 @@ cd ian-xinxi-illustrations
 
 ```bash
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-cp -R ./ian-xiaohei-illustrations "${CODEX_HOME:-$HOME/.codex}/skills/"
+cp -R ./maomao-kangkang-illustrations "${CODEX_HOME:-$HOME/.codex}/skills/"
 ```
 
 安装后，在 Codex 里使用：
 
 ```text
-Use $ian-xiaohei-illustrations with character=auto 为这篇中文文章设计并生成几张毛毛 / 康康双角色个人 IP 正文配图。
+Use $maomao-kangkang-illustrations with character=auto 为这篇中文文章设计并生成几张毛毛 / 康康双角色个人 IP 正文配图。
 ```
 
 ---
@@ -149,7 +149,7 @@ Use $ian-xiaohei-illustrations with character=auto 为这篇中文文章设计�
 ### 毛毛单人图
 
 ```text
-Use $ian-xiaohei-illustrations with character=maomao 为下面这篇自然生活类文章生成 3 张毛毛正文配图。
+Use $maomao-kangkang-illustrations with character=maomao 为下面这篇自然生活类文章生成 3 张毛毛正文配图。
 要求：清新自然、轻学术、柔和生活感。毛毛保留侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹长裙、白色休闲鞋。
 
 <粘贴文章>
@@ -158,7 +158,7 @@ Use $ian-xiaohei-illustrations with character=maomao 为下面这篇自然生活
 ### 康康单人图
 
 ```text
-Use $ian-xiaohei-illustrations with character=kangkang 为下面这份方法论内容生成 4 张康康正文配图。
+Use $maomao-kangkang-illustrations with character=kangkang 为下面这份方法论内容生成 4 张康康正文配图。
 要求：温和理性、干净学术、适合知识解释。康康保留短黑发、眼镜、蓝色衬衫、黑色长裤、白色鞋子。
 
 <粘贴文章>
@@ -167,7 +167,7 @@ Use $ian-xiaohei-illustrations with character=kangkang 为下面这份方法论�
 ### 情侣同框图
 
 ```text
-Use $ian-xiaohei-illustrations with character=couple 为下面这篇共同成长主题文章生成 3 张毛毛 & 康康情侣同框正文配图。
+Use $maomao-kangkang-illustrations with character=couple 为下面这篇共同成长主题文章生成 3 张毛毛 & 康康情侣同框正文配图。
 二人可以一起阅读、一起做笔记、一起讨论、一起调研。关系要温柔自然克制，不要过度甜腻。
 
 <粘贴文章>
@@ -176,7 +176,7 @@ Use $ian-xiaohei-illustrations with character=couple 为下面这篇共同成长
 ### Auto 模式
 
 ```text
-Use $ian-xiaohei-illustrations with character=auto 先不要生图。
+Use $maomao-kangkang-illustrations with character=auto 先不要生图。
 请分析下面这篇文章适合用毛毛、康康还是情侣同框，并输出 5 张左右的 shot list。
 每张图写清楚：放在哪段后、主题、核心意思、结构类型、character_mode、selected_character、palette_source、relationship_mode、角色动作、建议中文标注词。
 
@@ -219,7 +219,7 @@ Use $ian-xiaohei-illustrations with character=auto 先不要生图。
 ├── examples/
 │   ├── images/
 │   └── prompts.md
-└── ian-xiaohei-illustrations/
+└── maomao-kangkang-illustrations/
     ├── SKILL.md
     ├── agents/
     │   └── openai.yaml
@@ -240,7 +240,7 @@ Use $ian-xiaohei-illustrations with character=auto 先不要生图。
 真正需要安装到 Codex 的仍是子目录：
 
 ```text
-ian-xiaohei-illustrations/
+maomao-kangkang-illustrations/
 ```
 
 ---

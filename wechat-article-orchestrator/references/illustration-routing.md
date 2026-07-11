@@ -92,7 +92,7 @@ couple 不是第三个人。毛毛负责采集、整理、递送和标注经验�
 `skill_invocation` 不得省略 Q 版参数：
 
 ```text
-Use $ian-xiaohei-illustrations with character=kangkang and character_render_mode=chibi and output_mode=detailed ...
+Use $maomao-kangkang-illustrations with character=kangkang and character_render_mode=chibi and output_mode=detailed ...
 ```
 
 若 plan 出现 `normal`，validator 必须查到明确用户要求，否则判定不合格。

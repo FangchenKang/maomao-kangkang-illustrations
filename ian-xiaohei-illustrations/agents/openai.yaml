@@ -1,6 +1,0 @@
-interface:
-  display_name: "毛毛 / 康康 IP 配图"
-  short_description: "为中文文章生成毛毛、康康或情侣同框的清新动漫风正文配图"
-  default_prompt: "Use $ian-xiaohei-illustrations with character=auto 为这篇中文文章设计并生成几张毛毛 / 康康双角色个人 IP 正文配图。也可指定 character=maomao、character=kangkang 或 character=couple。"
-policy:
-  allow_implicit_invocation: true

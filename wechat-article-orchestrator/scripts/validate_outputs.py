@@ -314,7 +314,7 @@ def check_plan_and_insertion(output_dir: Path, manifest: dict[str, Any], plan: d
 
         invocation = str(task.get("skill_invocation", ""))
         required_tokens = (
-            "$ian-xiaohei-illustrations",
+            "$maomao-kangkang-illustrations",
             f"character={character}",
             f"character_render_mode={mode}",
             f"output_mode={output_mode}",
