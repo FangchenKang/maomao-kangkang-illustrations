@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "wechat_editorial_layout": "available",
-    "ian_xiaohei_illustrations": "available",
+    "maomao_kangkang_illustrations": "available",
     "image_tool": "unavailable_in_local_script_test"
   },
   "render_policy": {

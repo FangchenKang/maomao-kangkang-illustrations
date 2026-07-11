@@ -18,7 +18,7 @@ description: 将中文长文整理为克制、清晰、适合微信公众号阅�
 - 编辑新增的小标题使用 `<!-- EDITOR_ADDED_HEADING -->` 标记。
 - 从原文抽出的重点引语使用 `<!-- EDITOR_EXTRACTED_PULL_QUOTE -->` 标记。
 - 改写或概括的内容必须显式标记为“编辑提炼”，不能伪装成作者原话。
-- 第一版只输出文字，不自动生成图片，不自动调用 `$ian-xiaohei-illustrations`，不自动发布到微信公众号。
+- 第一版只输出文字，不自动生成图片，不自动调用 `$maomao-kangkang-illustrations`，不自动发布到微信公众号。
 
 ## 参数
 
@@ -183,4 +183,4 @@ python scripts/build_preview.py article.md --output-dir output --all-themes
 
 ## 未来可选配图接口
 
-当前版本不接入配图。未来只有用户明确指定 `illustrations=optional` 或主动调用 `$ian-xiaohei-illustrations` 时，才可在完成文字结构后输出独立的配图建议清单。文字排版与配图必须保持两个可单独运行、可单独交付的阶段，配图失败不得影响纯文字 HTML。
+当前版本不接入配图。未来只有用户明确指定 `illustrations=optional` 或主动调用 `$maomao-kangkang-illustrations` 时，才可在完成文字结构后输出独立的配图建议清单。文字排版与配图必须保持两个可单独运行、可单独交付的阶段，配图失败不得影响纯文字 HTML。

@@ -34,4 +34,4 @@ For every proposed illustration, include:
 
 Show warm, natural, restrained companionship: reading together, taking notes together, discussing, walking, researching, looking at scenery, attending academic events, or organizing materials on a computer.
 
-Avoid idol-drama poses, excessive intimacy, dramatic love-comic expressions, high-saturation neon colors, and the old Xiaohei black-monster style.
+Avoid idol-drama poses, excessive intimacy, dramatic love-comic expressions, high-saturation neon colors, and any legacy black-monster style.

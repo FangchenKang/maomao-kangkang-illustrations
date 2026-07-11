@@ -94,7 +94,7 @@
         "maomao_must_keep": ["mint blue short-sleeve shirt", "blue and white checkered long skirt", "side ponytail or side braid", "fresh natural mood"],
         "kangkang_must_keep": ["blue collared shirt", "black long pants", "white sneakers", "glasses", "calm academic mood"],
         "relationship_mood": "warm, natural, restrained, gentle, mutually supportive, not overly sweet",
-        "avoid": ["overly romantic idol-drama pose", "excessive intimacy", "dramatic love-comic expression", "high-saturation neon colors", "old Xiaohei black-monster style"]
+        "avoid": ["overly romantic idol-drama pose", "excessive intimacy", "dramatic love-comic expression", "high-saturation neon colors", "legacy black-monster style"]
       },
       "joint_palette": {
         "maomao_mint": "#CBE8E3",

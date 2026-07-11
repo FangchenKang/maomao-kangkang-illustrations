@@ -1,6 +1,6 @@
 ---
 name: wechat-article-orchestrator
-description: 微信公众号文章总控工作流。接收完整中文文章，协调 $wechat-editorial-layout 完成结构整理与微信 HTML，协调 $ian-xiaohei-illustrations 规划和生成统一 Q 版毛毛 / 康康配图，再完成图文合并、QA、本地预览与富文本复制页。默认 theme=academic-editorial、character_render_mode=chibi；不保存公众号密钥，不自动发布。
+description: 微信公众号文章总控工作流。接收完整中文文章，协调 $wechat-editorial-layout 完成结构整理与微信 HTML，协调 $maomao-kangkang-illustrations 规划和生成统一 Q 版毛毛 / 康康配图，再完成图文合并、QA、本地预览与富文本复制页。默认 theme=academic-editorial、character_render_mode=chibi；不保存公众号密钥，不自动发布。
 ---
 
 # 毛毛 / 康康公众号文章总控
@@ -10,7 +10,7 @@ description: 微信公众号文章总控工作流。接收完整中文文章，�
 本 Skill 是编排层，不重复实现排版或配图能力。它通过文件交接依次协调：
 
 1. `$wechat-editorial-layout`：文章结构、段落、标题、重点引语、Markdown、内联样式 HTML 和文字预览。
-2. `$ian-xiaohei-illustrations`：毛毛、康康或情侣协作配图，支持 `detailed`、`comic`、`analogy_comic`，以及 `normal`、`chibi` 渲染模式。
+2. `$maomao-kangkang-illustrations`：毛毛、康康或情侣协作配图，支持 `detailed`、`comic`、`analogy_comic`，以及 `normal`、`chibi` 渲染模式。
 
 总控层负责原文保护、依赖检查、全局 Q 版策略、配图锚点、文件命名、失败回退、图文合并、复制页和最终 QA。不得修改两个子 Skill 的核心规则。
 
@@ -21,7 +21,7 @@ description: 微信公众号文章总控工作流。接收完整中文文章，�
 运行前检查以下 Skill 是否可调用，并在 `article-manifest.json` 记录状态：
 
 - `$wechat-editorial-layout`
-- `$ian-xiaohei-illustrations`
+- `$maomao-kangkang-illustrations`
 
 依赖矩阵：
 
@@ -193,7 +193,7 @@ preview=<preview>
 
 ### 6. 调用配图 Skill
 
-每张图必须单独调用 `$ian-xiaohei-illustrations`，显式写入：
+每张图必须单独调用 `$maomao-kangkang-illustrations`，显式写入：
 
 ```text
 character=<selected_character>
