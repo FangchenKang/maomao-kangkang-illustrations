@@ -55,11 +55,13 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `references/character-routing.md`：`character=maomao|kangkang|couple|maomao_kangkang|auto` 的选择规则。
 - `references/characters.md`：毛毛、康康、情侣同框的可读版角色说明和旧目录名兼容说明。
 - `references/style-dna.md`：角色驱动配色、画风、文字和禁忌。
+- `references/editorial-series.md`：24 张公共议题高信息密度配图的主题索引、选择方法和禁止照搬项。
 - `references/composition-patterns.md`：概念优先、观点装置型、生活类比分镜型和角色协作构图模式。
 - `references/prompt-template.md`：单张生图提示词模板，包含高信息密度字段和生活类比漫画字段。
 - `references/qa-checklist.md`：生成后检查和迭代规则，包含观点表达、信息密度和生活类比漫画检查。
 - `assets/characters/`：角色参考图，安装 skill 时会随 skill 一起复制。
 - `assets/references/chibi/`：三类正式 Q 版校准图；只学习比例、身份保真、信息层级和叙事方法，不机械复刻画面。
+- `assets/references/editorial-series/`：用户确认的公共治理、政治学、数字治理和计算社会科学系列图；每次只选择最相关的 1-2 张。
 - `assets/examples/`：旧示例仅作 legacy 参考，不进入默认生成路径。
 
 ## 工作流

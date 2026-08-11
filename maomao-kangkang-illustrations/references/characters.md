@@ -109,6 +109,7 @@
 - `assets/references/chibi/chibi_couple_ip_sheet.png`：双角色 Q 版 IP 设定校准。
 - `assets/references/chibi/chibi_high_density_hypothesis_testing.png`：Q 版高信息密度观点图校准。
 - `assets/references/chibi/chibi_analogy_comic_authentication_story.png`：Q 版生活化类比漫画校准。
+- `assets/references/editorial-series/`：24 张公共议题编辑图，按 `references/editorial-series.md` 选择，用于校准高信息密度观点、机制装置、公共场景和双人协作，不用于覆盖角色基础设定。
 
 使用参考图时，只选择与当前 `character` 和文章场景最相关的 1-2 张作为校准，不要把参考图当成必须复刻的构图模板。
 

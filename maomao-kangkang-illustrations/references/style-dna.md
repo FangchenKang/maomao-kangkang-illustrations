@@ -72,6 +72,14 @@
 
 这两张样例的参考价值在于：有明确 `thesis_statement`、有主解释装置、有 3-5 个支撑模块、有综合判断区、有 couple + chibi 协作分工，并且图像服务于正文观点表达，而不是角色摆拍。
 
+## 公共议题编辑图系列
+
+`assets/references/editorial-series/` 收录 24 张用户确认的公共治理、政治学、数字治理和计算社会科学配图。系列强化了“顶部主观点 + 中央解释装置或关键场景 + 3-5 个支点 + 底部结论”的编辑图语言，也提供桥梁、齿轮、时间轴、路径、平台、数据管道和左右张力等构图参考。
+
+使用前先读 `references/editorial-series.md`，按当前正文只选 1-2 张。该系列主要校准 `output_mode=detailed` 或 `teaching_poster_mode=true`，不把高密度大标题自动套用到普通正文插图和生活类比漫画。
+
+系列中的机器人、猫狗、无人机、外套造型和“本集主题”题签都不是固定 IP 设定。角色身份仍以 `characters/characters.json` 为准，文字与事实必须从当前正文重新提炼。
+
 ## Q 版视觉 DNA
 
 `character_render_mode=chibi` 是“保留结构解释力的萌系表达模式”，不是幼稚贴纸风或信息弱化模式。

@@ -71,6 +71,8 @@ maomao-kangkang-illustrations/characters/characters.json
 
 已通过验收的 Q 版参考图位于 `assets/references/chibi/`：`chibi_couple_ip_sheet_final.png` 校准双角色 IP 身份，`chibi_high_density_hypothesis_testing_final.png` 是 Q 版能力旗舰样例，`chibi_type_ii_error_analogy_comic_final.png` 校准生活化类比漫画。它们用于学习结构方法、角色保真、Q 版比例和表达逻辑，不用于机械复制。
 
+Skill 内新增 `maomao-kangkang-illustrations/assets/references/editorial-series/`，收录 24 张用户确认的公共治理、政治学、数字治理和计算社会科学编辑图。用途索引与选择边界见 `maomao-kangkang-illustrations/references/editorial-series.md`；每次只选择与当前正文最相关的 1-2 张。
+
 ---
 
 ## 四种调用方式

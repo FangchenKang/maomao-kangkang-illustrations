@@ -158,6 +158,11 @@ Q 版角色设定图属于特殊交付物，不应用“正文图必须有主装
 - `assets/references/chibi/chibi_couple_ip_sheet_final.png` 是已验收的 Q 版双角色 IP 身份校准样例。
 - `assets/references/chibi/chibi_high_density_hypothesis_testing_final.png` 是当前 Q 版能力旗舰样例，用于检查 chibi 是否保留观点、装置、模块和输出区。
 - `assets/references/chibi/chibi_type_ii_error_analogy_comic_final.png` 是已验收的 Q 版类比漫画样例，用于检查误判—纠正—点题是否完整。
+- `assets/references/editorial-series/` 是公共议题高信息密度编辑图系列；是否已按 `references/editorial-series.md` 只选择最相关的 1-2 张，而不是整组注入。
+- 使用该系列时，是否只学习主观点、主装置、支点和结论层级，没有照抄原图标题、数据、年份或学术判断。
+- 机器人、猫狗、无人机和其他场景人物是否仍是可选解释元素，没有被误当成固定 IP 成员。
+- 参考图中的外套或场景服装是否没有覆盖 `characters/characters.json` 的基础身份特征。
+- 是否避免复刻“人物居中站立并指向标题”的站桩构图，让二人真正参与解释装置或信息转换。
 - final 样例只校准结构方法、角色保真、Q 版比例和表达逻辑，不要求机械复制。
 - 参考 v1/v2 时，重点看它们如何服务正文观点表达：明确 `thesis_statement`、主解释装置、3-5 个支撑模块、综合判断区、couple + chibi 协作分工，而不是人物摆拍。
 - 参考图只用于校准角色、场景、配色和关系氛围，不要求复刻构图；不能用参考图里的站姿或人物中心感替代概念结构。
