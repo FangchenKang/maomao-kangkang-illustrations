@@ -18,6 +18,7 @@
     "character": "auto",
     "character_render_mode": "chibi",
     "output_mode": "auto",
+    "text_density": "auto",
     "workflow_mode": "auto",
     "delivery_mode": "copy_page",
     "preview": true,
@@ -33,6 +34,30 @@
     "render_mode_source": "default_policy",
     "render_mode_reason": "公众号正文配图默认采用统一Q版风格",
     "allow_per_image_override": false
+  },
+  "illustration_expression_policy": {
+    "default_strategy": "low_text_story_first",
+    "explicit_high_density_request": false,
+    "high_density_trigger_source": "none",
+    "default_mode_priority": ["single_scene_action", "four_panel_comic", "six_panel_comic", "detailed"],
+    "cover_defaults": {
+      "text_density": "low",
+      "dialogue_preferred": false,
+      "cover_text_budget": "minimal",
+      "panel_count": 1
+    },
+    "body_comic_defaults": {
+      "text_density": "low_to_medium",
+      "dialogue_preferred": true,
+      "panel_count": 4
+    }
+  },
+  "character_policy": {
+    "allowed_characters": ["auto", "maomao", "kangkang", "couple", "daji", "mentor_with_kangkang"],
+    "default_character": "auto",
+    "mentor_route": "导师讲话、论文修改、成长建议、方法训练、课堂讲解或答辩准备优先 daji",
+    "mentor_student_route": "大吉明确指导康康时使用 mentor_with_kangkang",
+    "mentor_student_relationship": "导师与学生，不是情侣"
   },
   "workflow": {
     "status": "received",

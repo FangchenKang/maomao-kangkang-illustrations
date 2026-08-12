@@ -1,6 +1,6 @@
 ---
 name: wechat-article-orchestrator
-description: 微信公众号文章总控工作流。接收完整中文文章，协调 $wechat-editorial-layout 完成结构整理与微信 HTML，协调 $maomao-kangkang-illustrations 规划和生成统一 Q 版毛毛 / 康康配图，再完成图文合并、QA、本地预览与富文本复制页。默认 theme=academic-editorial、character_render_mode=chibi；不保存公众号密钥，不自动发布。
+description: 微信公众号文章总控工作流。接收完整中文文章，协调 $wechat-editorial-layout 完成结构整理与微信 HTML，协调 $maomao-kangkang-illustrations 规划和生成统一 Q 版毛毛、康康、大吉导师或组合场景配图，再完成图文合并、QA、本地预览与富文本复制页。默认 theme=academic-editorial、character_render_mode=chibi；不保存公众号密钥，不自动发布。
 ---
 
 # 毛毛 / 康康公众号文章总控
@@ -10,7 +10,7 @@ description: 微信公众号文章总控工作流。接收完整中文文章，�
 本 Skill 是编排层，不重复实现排版或配图能力。它通过文件交接依次协调：
 
 1. `$wechat-editorial-layout`：文章结构、段落、标题、重点引语、Markdown、内联样式 HTML 和文字预览。
-2. `$maomao-kangkang-illustrations`：毛毛、康康或情侣协作配图，支持 `detailed`、`comic`、`analogy_comic`，以及 `normal`、`chibi` 渲染模式。
+2. `$maomao-kangkang-illustrations`：毛毛、康康、情侣协作、大吉导师或导师—学生配图，支持 `detailed`、`comic`、`analogy_comic`，以及 `normal`、`chibi` 渲染模式。
 
 总控层负责原文保护、依赖检查、全局 Q 版策略、配图锚点、文件命名、失败回退、图文合并、复制页和最终 QA。不得修改两个子 Skill 的核心规则。
 
@@ -54,9 +54,14 @@ description: 微信公众号文章总控工作流。接收完整中文文章，�
 | --- | --- | --- |
 | `illustrations` | `off` / `auto` / `required` | `auto` |
 | `image_count` | `auto` / `1` / `2` / `3` / `4` / `5` / `6` | `auto` |
-| `character` | `maomao` / `kangkang` / `couple` / `auto` | `auto` |
+| `character` | `maomao` / `kangkang` / `couple` / `daji` / `mentor_with_kangkang` / `auto` | `auto` |
 | `character_render_mode` | `normal` / `chibi` / `auto` | `chibi` |
 | `output_mode` | `detailed` / `comic` / `analogy_comic` / `auto` | `auto` |
+| `text_density` | `low` / `low_to_medium` / `high` / `auto` | `auto` |
+
+`auto` 的硬默认是少文字、强动作、强情节。除非用户显式要求高信息密度、教学海报、结构化解释、概念结构图、观点图、知识卡片、信息图或图上较多解释，否则不得把 `text_density` 解析为 `high`，也不得因为文章学术、正式或复杂而自动选择文字密集的 `detailed`。
+
+封面默认：`text_density=low`、`dialogue_preferred=false`、`cover_text_budget=minimal`，最多主标题加一句副标/点题短句。正文漫画默认：`text_density=low_to_medium`、`dialogue_preferred=true`、`panel_count=4`；需要有效铺垫和角色消化时使用六格。
 
 ### 工作流与交付
 
@@ -142,7 +147,7 @@ preview=<preview>
 - `render_mode_reason`
 - `allow_per_image_override`
 
-总控层的 chibi 默认优先于配图子 Skill 自身的 normal 默认。每次调用配图 Skill 都必须显式传入解析结果，不得依赖子 Skill 缺省值。
+总控层与配图子 Skill 都以 chibi 为默认。每次调用配图 Skill 仍必须显式传入解析结果，避免版本差异或调用省略造成风格漂移。
 
 ### 4. 规划认知锚点
 
@@ -155,9 +160,12 @@ preview=<preview>
 5. 阶段性总结
 6. 有完整情节的段落
 
+每个锚点先做“情节化可表达性”判断：能否用角色动作、人物对话、单场景隐喻、四格或六格讲清。如果可以，不得先给出高信息密度详细图。模式优先级为：单场景动作隐喻 -> 四格漫画 -> 六格漫画 -> `detailed`；封面保持单场景，不自动分格。
+
 禁止按固定间隔配图。每个任务必须写入 `illustration-plan.json`：
 
 - `image_id`
+- `asset_type`
 - `insertion_after_heading`
 - `text_anchor`
 - `source_excerpt`
@@ -167,6 +175,14 @@ preview=<preview>
 - `global_character_render_mode`
 - `image_character_render_mode`
 - `selected_output_mode`
+- `explicit_high_density_request`
+- `mode_selection_reason`
+- `low_text_strategy_reason`
+- `text_density`
+- `caption_budget`
+- `dialogue_preferred`
+- `panel_count`
+- `cover_text_budget`
 - `aspect_ratio`
 - `caption`
 - `reason_for_inclusion`
@@ -179,15 +195,22 @@ preview=<preview>
 
 `output_mode=auto`：
 
-- 理论、机制、研究方法、政策工具、研究发现 -> `detailed`
-- 误区、统计概念、真假判断、适合生活类比的定义 -> `analogy_comic`
-- 人物互动、田野故事、轻叙事转折 -> `comic`
+- 封面、正文配图、漫画感、生活化类比、轻松、Q 版、分镜、对话感、易懂或少文字 -> 优先单场景动作隐喻、`comic` 或 `analogy_comic`
+- 误区、统计概念、真假判断、适合生活类比的定义 -> 默认 `analogy_comic`
+- 人物互动、田野故事、导师反馈、轻叙事转折 -> 默认 `comic`
+- 只有用户明确要求讲清多层机制/结构、知识图、观点图、教学海报、海报式图解或高信息密度 -> `detailed`
+
+理论、机制、研究方法、政策工具或研究发现只是内容信号，不是自动高密度信号。总控必须记录用户是否显式要求高信息密度，以及每张图为何选择该模式；用户未显式要求时，记录“采用少文字情节化策略”的具体理由。
 
 `character=auto`：
 
 - 自然、田野、生活观察、人文叙事 -> `maomao`
 - 统计、方法论、理论分析、公共议题 -> `kangkang`
 - 共同学习、共同调研、协作解释、双重认知分工 -> `couple`
+- 导师讲话、学术指导、论文修改、成长建议、研究方法训练、课堂讲解、答辩准备 -> `daji`
+- 大吉明确指导康康、康康记录或修改论文 -> `mentor_with_kangkang`
+
+方法论主题需要细分：学生或研究者自主拆解问题时用 `kangkang`；导师讲解、批注、评价和引导时用 `daji`。`mentor_with_kangkang` 是导师—学生组合，不得误写成 couple。
 
 渲染模式不参与自由路由：默认、`auto`、`detailed`、`comic`、`analogy_comic` 均为 `chibi`，仅显式 normal 请求例外。
 
@@ -199,6 +222,9 @@ preview=<preview>
 character=<selected_character>
 character_render_mode=<global_character_render_mode>
 output_mode=<selected_output_mode>
+text_density=<text_density>
+panel_count=<panel_count>
+explicit_high_density_request=<true|false>
 ```
 
 全局不是 normal 时，禁止省略 `character_render_mode=chibi`。图片保存到 `images/`，命名为 `01-short-name.png`、`02-short-name.png`。
@@ -293,6 +319,9 @@ output/<date>-<article-slug>/
 - 禁止把 normal 作为普通 auto 结果。
 - 禁止未经用户允许混用 normal 与 chibi。
 - 禁止 Q 版导致详细图信息减少、漫画情节缺失或角色身份漂移。
+- 禁止用户未显式要求高信息密度时自动堆叠标签、说明板、碎小文字或密集概念框。
+- 禁止把普通封面做成海报说明书；封面最多主标题加一句副标/点题短句。
+- 禁止漫画只有摆拍和对白堆砌而没有问题、行动、纠正和点题。
 - 禁止图片失败后删除文字排版结果。
 - 禁止把 HTML 源码直接当公众号正文交付。
 - 禁止保存密钥或自动发布公众号。

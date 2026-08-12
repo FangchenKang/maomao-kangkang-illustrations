@@ -1,6 +1,6 @@
 interface:
-  display_name: "毛毛 / 康康公众号文章总控"
-  short_description: "输入完整文章后，自动完成公众号排版、Q版毛毛康康配图、图文合并和富文本复制页。"
-  default_prompt: "Use $wechat-article-orchestrator，请处理下面这篇文章，自动完成微信公众号排版、配图规划、Q版图片生成、图文合并，并输出可复制到微信公众号的最终版本。默认使用 academic-editorial、illustrations=auto、character=auto、character_render_mode=chibi、output_mode=auto。同一篇文章的正文配图默认统一使用Q版，只有用户明确要求非Q版时才使用normal。"
+  display_name: "毛毛 / 康康 / 大吉公众号文章总控"
+  short_description: "输入完整文章后，自动完成公众号排版、Q版角色配图、图文合并和富文本复制页。"
+  default_prompt: "Use $wechat-article-orchestrator，请处理下面这篇文章，自动完成微信公众号排版、配图规划、Q版图片生成、图文合并，并输出可复制到微信公众号的最终版本。默认使用 academic-editorial、illustrations=auto、character=auto、character_render_mode=chibi、output_mode=auto。角色可自动路由到毛毛、康康、couple、大吉或导师与康康；只有用户明确要求非Q版时才使用normal。"
 policy:
   allow_implicit_invocation: true

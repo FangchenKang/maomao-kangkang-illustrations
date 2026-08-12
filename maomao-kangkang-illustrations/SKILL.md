@@ -1,17 +1,26 @@
 ---
 name: maomao-kangkang-illustrations
-description: 生成毛毛 / 康康双角色个人 IP 的中文正文配图、高信息密度观点解释图、教学海报型配图、结构化论证图、生活化类比分镜漫画和 Q 版角色设定图。用于中文文章、帖子、博客、Notion 文档、方法论、统计推断、回归、研究设计、政策工具、机制分析、理论框架、流程、结构、状态、隐喻、观点或抽象概念的清新动漫风配图、文章插图、shot list、2-4 格生活漫画、角色选择、output_mode=detailed|comic|analogy_comic|auto、character=maomao|kangkang|couple|maomao_kangkang|auto、character_render_mode=normal|chibi|mixed|auto，以及用户要求 Q版、可爱一点、萌一点、轻漫画、小剧场、卡通一点、更亲和、漫画风或分镜感的任务；默认 character=auto、character_render_mode=normal。
+description: 生成毛毛、康康、大吉导师及相关组合模式的中文正文配图、高信息密度观点解释图、教学海报型配图、结构化论证图、生活化类比分镜漫画和 Q 版角色设定图。用于中文文章、方法论、论文写作、导师指导、统计推断、研究设计、公共议题等任务；支持 output_mode=detailed|comic|analogy_comic|auto、character=maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto、character_render_mode=normal|chibi|mixed|auto；默认 character=auto、character_render_mode=chibi。
 ---
 
-# 毛毛 / 康康双角色个人 IP 正文配图
+# 毛毛 / 康康 / 大吉个人 IP 正文配图
 
 ## 核心定位
 
-为中文文章设计和生成 16:9 横版正文配图。目标不是商业海报、PPT 信息图、人物设定图、课堂讲解图或普通场景插画，而是先找到正文里最需要被看懂的结构关系、矛盾、机制路径或概念隐喻，再选择毛毛、康康或二人情侣同框作为“视觉行动者”，把这个关系画成一张清新、干净、轻学术、有正文解释力的动漫手绘配图。
+为中文文章设计和生成 16:9 横版正文配图。目标不是商业海报、PPT 信息图、人物设定图、课堂讲解图或普通场景插画，而是先找到正文里最需要被看懂的结构关系、矛盾、机制路径或概念隐喻，再选择毛毛、康康、二人情侣同框、大吉导师或大吉指导康康作为“视觉行动者”，把这个关系画成一张清新、干净、轻学术、有正文解释力的动漫手绘配图。
 
 正文配图永远先服务观点和概念，不先展示角色。每张图必须先把文本中的结构关系转译为具体物件或空间隐喻，例如路径、桥、秤、漏斗、拼图、线团、地图、抽屉、夹层、档案盒、门、网格、河流、台阶、透镜或转换装置。角色只能通过动作参与这个隐喻，例如拉开缠绕的线、把碎片拼成框架、推开堵住的门、在迷宫中标注路径、把混乱卡片归类、用小工具连接断裂的桥、把抽象变量放进漏斗或秤盘。角色不能只是站在白板旁边指示内容，也不能成为画面中心人物。
 
 观点优先是硬约束，不是可选风格。每张图都必须围绕一句明确判断组织，但呈现方式随模式变化：`detailed` 把 `thesis_statement` 放在显著位置；`comic` 用动作和少量对白表达；`analogy_comic` 先让生活情节成立，再在最后一格用 `final_takeaway` 点破观点。观点不是标题装饰。只展示概念、列举模块或做可爱插画而没有判断方向，均判定为不合格。
+
+默认少文字是硬约束，不是风格建议。除非用户显式要求“高信息密度观点图”“教学海报”“结构化解释图”“概念结构图”“知识卡片”“信息图”“图上需要较多解释”或同义需求，否则必须让画面和情节承担观点表达，禁止用大量标签、说明卡片、碎小文字和密集概念框代替视觉叙事。默认文本预算如下：
+
+- 封面图：最多“主标题 + 一句副标或点题短句”；不得出现大面积小字说明、复杂标签或密集知识模块。
+- 正文单场景插图：只保留少量关键词、一个短标识或必要短对白。
+- 四格 / 六格漫画：文字主要放在自然对话气泡、短旁白条和最后点题；禁止每格变成说明板。
+- `text_density=high` 只能来自用户显式高信息密度要求，不能由“主题学术、复杂、正式”自动推断。
+
+默认路由先问“能否用一个主动作或小剧情讲清”。如果可以，优先单场景动作隐喻、四格漫画或六格漫画；只有用户明确需要讲清多层机制、结构、支点或海报式知识组织时，才优先 `detailed`。少文字不等于没有观点，而是用画面、动作、关系和情节承担观点。
 
 同时支持“高信息密度解释图模式”：当内容涉及研究方法、统计推断、政策工具、机制分析、制度逻辑、理论框架、研究设计等复杂主题时，可以生成观点表达型解释图、教学海报型配图或结构化论证图。此模式以“主观点 + 主解释装置 + 3-5 个支点模块 + 单人或双人协作”为基本布局，允许出现标题横幅、主观点句、概念模块、箭头、简短说明、判断框、风险框、流程框和结论框。它不是普通 PPT，也不是角色海报，而是清新动漫正文插图与教学结构图的混合形态。
 
@@ -19,8 +28,8 @@ description: 生成毛毛 / 康康双角色个人 IP 的中文正文配图、高
 
 - `output_mode=detailed`：高信息密度解释图。适合系统解释复杂问题，以主观点、主装置、3-5 个支点模块和结论区为核心。
 - `output_mode=comic`：表达型小漫画。适合用动作、少量对白和简短分镜形象讲一个道理，文字密度低。
-- `output_mode=analogy_comic`：生活化类比分镜漫画。把抽象概念转成具体生活情节，必须有生活场景、角色误解或草率判断、自然对白、2-4 格推进、纠正或揭示，以及最后点题。
-- `output_mode=auto`：按内容选择。复杂体系优先 `detailed`；强调动作转折但不依赖完整类比时选择 `comic`；抽象概念适合用“做错—发现—纠正—理解”的生活故事解释时选择 `analogy_comic`。
+- `output_mode=analogy_comic`：生活化类比分镜漫画。把抽象概念转成具体生活情节，必须有生活场景、角色误解或草率判断、自然对白、默认四格或必要时六格推进、纠正或揭示，以及最后点题。
+- `output_mode=auto`：按用户意图和表达可行性选择。默认先尝试单场景动作隐喻或 `comic`；抽象概念可用“误解—行动—纠正—理解”讲清时选择 `analogy_comic`。只有用户显式要求高信息密度、讲清机制/结构、知识图、观点图、教学海报或海报式图解时，才优先 `detailed`。学术、正式、复杂不是单独的 `detailed` 触发条件。
 
 兼容用户偶尔写出的 `analog_comic`，内部统一规范化为 `analogy_comic`。
 
@@ -30,9 +39,9 @@ description: 生成毛毛 / 康康双角色个人 IP 的中文正文配图、高
 
 输出模式与渲染模式是两条独立轴：`detailed`、`comic`、`analogy_comic` 都可以使用 `normal` 或 `chibi`。不要因为选择 Q 版而改变原本的知识结构或故事结构。
 
-- `character_render_mode=normal`：正常动漫比例与清新手绘风，默认模式。
+- `character_render_mode=normal`：正常动漫比例与清新手绘风，仅在用户明确要求时使用。
 - `character_render_mode=chibi`：Q 版比例，头部更大、四肢更短、轮廓和五官更圆润、情绪更明显；同时保留毛毛和康康的固定身份特征。
-- `character_render_mode=auto`：默认解析为 `normal`；只有用户明确说“Q版、可爱一点、萌一点、轻漫画、小剧场、卡通一点、更亲和、漫画风、分镜感”时，才优先解析为 `chibi`。
+- `character_render_mode=auto`：默认解析为 `chibi`；只有用户明确说“不要 Q 版、非 Q 版、正常动漫比例、normal”时才解析为 `normal`。
 - `character_render_mode=mixed`：兼容模式；主结构使用 normal，局部说明或角落角色使用 chibi。用户未指定时不要自动使用。
 
 Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保留结构解释力的萌系表达模式”。它适合：
@@ -41,19 +50,21 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 2. `detailed + chibi`：让复杂知识更亲和，但仍保留主观点、主装置、3-5 个支点和结论输出区。
 3. `comic/analogy_comic + chibi`：使用更圆润的角色推进动作或生活情节，但仍保留对白、转折、误判、纠正和点题。
 
-默认角色体系只包含毛毛、康康及二人同框关系模式。默认使用 `character=auto`：
+默认使用 `character=auto`，角色体系包含毛毛、康康、大吉及两个不同性质的组合模式：
 
 - 毛毛：适合自然、生活、阅读、田野、治愈、柔和表达、轻学术、文艺观察。
 - 康康：适合知识解释、方法论、课堂、学术汇报、公共议题、研究工作流、理性表达。
 - 毛毛 & 康康情侣同框：适合陪伴、共同成长、情侣互动、共同学习、一起调研、一起阅读、一起记录生活。
+- 大吉：适合导师指导、论文批改、方法训练、课堂讲解、答辩准备和成长鼓励。
+- 大吉 & 康康：`mentor_with_kangkang`，适合导师指导学生修改论文、答疑和校准研究设计；不是情侣模式，也不替代 couple。
 
 ## 先读这些参考
 
 按任务需要读取，不要一次塞满上下文：
 
-- `characters/characters.json`：统一角色入口，包含 `maomao`、`kangkang`、`couple` 三个配置节点；`couple` 是关系和同框模式，不是第三个独立人物。
-- `references/character-routing.md`：`character=maomao|kangkang|couple|maomao_kangkang|auto` 的选择规则。
-- `references/characters.md`：毛毛、康康、情侣同框的可读版角色说明和旧目录名兼容说明。
+- `characters/characters.json`：统一角色入口，包含 `maomao`、`kangkang`、`couple`、`daji` 及 `mentor_with_kangkang` 组合节点。
+- `references/character-routing.md`：`character=maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto` 的选择规则。
+- `references/characters.md`：毛毛、康康、情侣同框、大吉和导师—学生组合的可读版角色说明。
 - `references/style-dna.md`：角色驱动配色、画风、文字和禁忌。
 - `references/editorial-series.md`：24 张公共议题高信息密度配图的主题索引、选择方法和禁止照搬项。
 - `references/composition-patterns.md`：概念优先、观点装置型、生活类比分镜型和角色协作构图模式。
@@ -66,7 +77,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 
 ## 工作流
 
-先解析 `output_mode`，再走对应流程。`detailed` 使用“观点—支点—装置—结论”；`comic` 使用“动作—转折—简短表达”；`analogy_comic` 使用“抽象概念—生活类比—误判—揭示—点题”。人物、配色、可爱风格和 Q 版形象都只能服务解释，不能反过来主导图像。
+先判断用户是否显式要求高文字量或高信息密度，再解析 `output_mode`。默认顺序是“单场景动作隐喻 -> 四格漫画 -> 六格漫画 -> detailed 结构图”；并非每个任务都必须逐级使用，而是选择最轻、最清楚且能完整表达观点的方案。`detailed` 使用“观点—支点—装置—结论”；`comic` 使用“问题—行动—转折—点题”；`analogy_comic` 使用“抽象概念—生活类比—误判—揭示—点题”。人物、配色、可爱风格和 Q 版形象都只能服务解释，不能反过来主导图像。
 
 ### 1. 消化正文
 
@@ -79,6 +90,8 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - 是否指定了 `character=...`
 - 是否指定了 `output_mode=...`
 - 是否指定了 `character_render_mode=...`，或使用了 Q 版触发词
+- 是否显式要求高信息密度、教学海报、结构化解释或较多图中文字
+- 成品是封面图、正文单场景图，还是四格 / 六格漫画
 
 不要平均配图。优先选择“认知锚点”，例如核心判断、输入输出闭环、分流、前后对比、结构张力、共同成长、研究路径、方法分层、常见误区。
 
@@ -99,8 +112,14 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `main_explanatory_device`：主解释装置是什么，例如天平、机器、工作台、分析框架、流程总控台、分层框架、研究工坊。
 - `module_blocks`：围绕主装置布置的模块，如风险、证据、步骤、判断、结果、提醒。
 - `decision_or_output_block`：必填或强烈建议。用一个结论区、判断区、输出卡、综合判断区或结果盒明确这张图最终得出什么。
-- `information_density`：`low` / `medium` / `high`。研究方法、统计推断、理论框架、政策机制、研究设计类默认至少 `medium`，优先 `high`。
-- `text_budget`：控制图中允许多少简短中文文字；高信息密度模式可以有主观点句和 3-5 个模块，但每个模块仍要短。
+- `information_density`：`low` / `medium` / `high`。默认 `low` 或 `low_to_medium`；只有用户显式要求高信息密度时才可设为 `high`。研究方法、统计推断、理论框架、政策机制或研究设计本身不自动触发 `high`。
+- `text_density`：`low` / `low_to_medium` / `high`。封面默认 `low`；正文漫画默认 `low_to_medium`；`high` 仅限显式请求。
+- `text_budget`：控制图中允许多少简短中文文字；默认按模式从严限制。
+- `caption_budget`：`none` / `one_short_line` / `panel_takeaway_only` / `expanded`；默认只允许一条短图注或漫画结尾点题。
+- `dialogue_preferred`：正文漫画默认 `true`，封面默认 `false`。
+- `panel_count`：`1` / `4` / `6`；封面和单场景图为 `1`，漫画优先 `4`，需要铺垫和消化理解时为 `6`。
+- `cover_text_budget`：封面固定默认 `minimal`，最多主标题加一句副标/点题短句。
+- `explicit_high_density_request`：布尔值；只有用户明确提出高密度、教学海报、结构图、知识图等请求时才为 `true`。
 - `viewpoint_priority`：固定为 `true`。先表达观点，再分解结构。
 - `weak_output_guard`：如果图像只是在列概念、不表达判断、没有结论区，禁止输出，先重写 shot list。
 
@@ -112,10 +131,10 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `mistaken_judgment`：角色最初的误解、误判或草率行动。
 - `correction_or_reveal`：后续纠正、揭示或后果。
 - `analogy_mapping`：生活元素与抽象概念的一一对应。
-- `storyboard_panels`：2-4 格情节推进。
+- `storyboard_panels`：默认 4 格或 6 格情节推进；只有用户明确要求更短时才使用 2-3 格。
 - `dialogue_lines`：每格最多两句自然对白。
 - `final_takeaway`：最后一格把故事映射回概念的点题句。
-- `comic_structure`：`two_panel` / `three_panel` / `four_panel`。
+- `comic_structure`：`four_panel` / `six_panel`，兼容显式请求的 `two_panel` / `three_panel`。
 - `realism_level`：`日常` / `轻夸张` / `漫画化`。
 - `teaching_goal`：读者看完应理解什么。
 
@@ -126,10 +145,12 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `character=maomao`：只使用毛毛。
 - `character=kangkang`：只使用康康。
 - `character=couple` 或 `character=maomao_kangkang`：毛毛和康康情侣同框。
+- `character=daji`：只使用大吉导师。
+- `character=mentor_with_kangkang`：大吉指导康康的导师—学生双人场景。
 - `character=auto`：根据内容自动选择，默认模式。
-- `character_render_mode=normal`：正常动漫比例，默认模式。
+- `character_render_mode=normal`：正常动漫比例，仅显式请求时使用。
 - `character_render_mode=chibi`：Q 版或轻 Q 版，执行本文件“渲染模式”中的身份保真与模式结构规则。
-- `character_render_mode=auto`：没有 Q 版触发词时解析为 `normal`；出现明确触发词时解析为 `chibi`。
+- `character_render_mode=auto`：默认解析为 `chibi`；只有显式 normal 请求时切换。
 - `character_render_mode=mixed`：主图正常比例，小模块或角落使用 Q 版。
 
 如果用户没有指定，按 `references/character-routing.md` 选择。每张图都要从 `characters/characters.json` 注入对应角色的外貌、服装、签名元素、配色、适用场景和禁止项。禁止回到旧黑色实心怪物或旧红橙蓝批注体系。
@@ -159,6 +180,12 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `decision_or_output_block`
 - `information_density`
 - `text_budget`
+- `text_density`
+- `caption_budget`
+- `dialogue_preferred`
+- `panel_count`
+- `cover_text_budget`
+- `explicit_high_density_request`
 - 结构类型
 - `character_mode`
 - `character_render_mode`
@@ -184,7 +211,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 
 每张图只讲一个核心观点或概念。先写明 `output_mode={detailed|comic|analogy_comic|auto}` 和 `character_render_mode={normal|chibi|mixed|auto}`，并分别解析；不要把 chibi 当成 output mode。
 
-`detailed` 提示词必须包含：
+只有 `explicit_high_density_request=true`，或用户明确要求讲清多层机制/结构并确认采用详细图时，`detailed` 提示词才进入高信息密度布局。它必须包含：
 
 - 16:9 横版中文正文配图
 - `viewpoint_priority=true`：先表达观点，再分解结构；没有明确观点句不得作图
@@ -192,7 +219,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - `thesis_statement` 和 `supporting_points`
 - `main_explanatory_device`、`module_blocks`、`decision_or_output_block`、`information_density`、`text_budget`
 - `text_anchor`、`core_problem`、`concept_structure`、`visual_metaphor`
-- `character={maomao|kangkang|couple|maomao_kangkang|auto}` 和 `character_render_mode={normal|chibi|mixed|auto}` 的解析结果
+- `character={maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto}` 和 `character_render_mode={normal|chibi|mixed|auto}` 的解析结果
 - 所选角色的外貌、默认服装、签名元素、配色和禁忌
 - 清新、干净、动漫手绘、轻学术、适合正文配图
 - 符合 `text_budget` 的短中文标注；高信息密度模式允许主观点句和 3-5 个模块
@@ -201,13 +228,14 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - 角色必须用动作参与结构，不能只是站桩、讲课或摆拍
 - 禁止空洞站桩、只剩可爱角色、信息太少、无明确观点句、只有概念标签没有判断、只有结构没有结论、普通讲课照、人物居中摆拍、霓虹赛博、暗黑风、旧黑色怪物风格
 
-`analogy_comic` 提示词必须包含：
+`comic` / `analogy_comic` 提示词必须包含：
 
-- 16:9 横版、2-4 格生活化分镜。
+- 16:9 横版，默认四格；需要更完整铺垫与角色消化时使用六格。
 - `concept_to_explain`、`everyday_analogy`、`analogy_mapping` 和 `teaching_goal`。
 - `scenario_setup`、`mistaken_judgment`、`correction_or_reveal`。
 - 逐格 `storyboard_panels` 和 `dialogue_lines`；每格对白尽量不超过两句，像日常说话，不像课本念定义。
 - 最后一格的 `final_takeaway`；前面剧情先让读者看懂，最后一句再点破抽象概念。
+- `text_density=low_to_medium`、`dialogue_preferred=true`；文字只用于短对白、短旁白和结尾点题，不得出现大面积说明板。
 - 角色固定识别点、配色和协作关系；角色必须推动情节，不得重复摆拍。
 - 禁止概念贴纸、无情节、无对白、无纠正、无点题、普通情侣小剧场，以及为了搞笑牺牲概念准确性。
 
@@ -233,7 +261,7 @@ Q 版不是幼稚贴纸风、纯可爱头像或信息弱化模式，而是“保
 - 如果删掉顶部观点句和模块标签，画面是否仍有基本结构；如果只剩角色，是否立刻失去解释力；如果只剩装置，是否还能读出核心逻辑。
 - 检查是否形成“观点—支点—装置—结论”的完整链条；如果只有输入和过程、没有结果模块或判断方向，说明观点表达不够强，需要重画。
 - 高信息密度观点图默认至少包含 1 个 `thesis_statement`、1 个主装置、3-5 个 `supporting_points`、1 个结论/输出模块、1 组角色解释动作；缺少其中两项以上，视为信息不足，不建议输出。不要把“配图简洁”误解为“信息贫乏”。
-- `analogy_comic` 不用主装置数量衡量，改查生活场景、误判、揭示、2-4 格推进、自然对白、概念映射和最后点题是否全部成立。
+- `analogy_comic` 不用主装置数量衡量，改查生活场景、误判、揭示、四格或六格推进、自然对白、概念映射和最后点题是否全部成立。
 - 如果删掉 `final_takeaway`，前面的生活剧情仍应大致支撑理解；如果完全不能，说明类比情节本身太弱。
 
 ### 7. 检查与迭代

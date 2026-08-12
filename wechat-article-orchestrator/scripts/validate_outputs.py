@@ -26,6 +26,7 @@ REQUIRED_FILES = (
 )
 REQUIRED_IMAGE_FIELDS = (
     "image_id",
+    "asset_type",
     "file_name",
     "insertion_after_heading",
     "text_anchor",
@@ -36,6 +37,14 @@ REQUIRED_IMAGE_FIELDS = (
     "global_character_render_mode",
     "image_character_render_mode",
     "selected_output_mode",
+    "explicit_high_density_request",
+    "mode_selection_reason",
+    "low_text_strategy_reason",
+    "text_density",
+    "caption_budget",
+    "dialogue_preferred",
+    "panel_count",
+    "cover_text_budget",
     "aspect_ratio",
     "caption",
     "reason_for_inclusion",
@@ -280,10 +289,18 @@ def check_plan_and_insertion(output_dir: Path, manifest: dict[str, Any], plan: d
     image_manifest = read_text(output_dir / "image-manifest.md")
     global_mode = str(plan.get("global_character_render_mode", ""))
     allowed_modes = {"detailed", "comic", "analogy_comic"}
-    allowed_characters = {"maomao", "kangkang", "couple", "maomao_kangkang"}
+    allowed_characters = {
+        "maomao",
+        "kangkang",
+        "couple",
+        "maomao_kangkang",
+        "daji",
+        "mentor_with_kangkang",
+    }
 
     task_errors: list[str] = []
     normal_errors: list[str] = []
+    expression_errors: list[str] = []
     insertion_errors: list[str] = []
     output_modes: set[str] = set()
     placeholder_count = 0
@@ -312,6 +329,38 @@ def check_plan_and_insertion(output_dir: Path, manifest: dict[str, Any], plan: d
         if character not in allowed_characters:
             task_errors.append(f"{image_id} character={character!r} 非法")
 
+        explicit_high_density = task.get("explicit_high_density_request") is True
+        asset_type = str(task.get("asset_type", ""))
+        text_density = str(task.get("text_density", ""))
+        panel_count = task.get("panel_count")
+        dialogue_preferred = task.get("dialogue_preferred")
+        if text_density not in {"low", "low_to_medium", "high"}:
+            expression_errors.append(f"{image_id} text_density={text_density!r} 非法")
+        if text_density == "high" and not explicit_high_density:
+            expression_errors.append(f"{image_id} 未记录显式高密度请求却使用 text_density=high")
+        if asset_type not in {"cover", "body_illustration", "comic", "teaching_poster", "ip_sheet"}:
+            expression_errors.append(f"{image_id} asset_type={asset_type!r} 非法")
+        if asset_type == "cover" and not explicit_high_density:
+            if text_density != "low" or panel_count != 1 or dialogue_preferred is not False:
+                expression_errors.append(f"{image_id} 默认封面必须 low、panel_count=1、dialogue_preferred=false")
+            if str(task.get("cover_text_budget", "")) != "minimal":
+                expression_errors.append(f"{image_id} 默认封面 cover_text_budget 必须为 minimal")
+        if output_mode == "comic":
+            if panel_count not in {1, 4, 6}:
+                expression_errors.append(f"{image_id} comic panel_count={panel_count!r}，必须为单场景 1 或分镜 4/6")
+            if dialogue_preferred is not True:
+                if panel_count != 1:
+                    expression_errors.append(f"{image_id} 分镜漫画未设置 dialogue_preferred=true")
+        if output_mode == "analogy_comic":
+            if panel_count not in {4, 6}:
+                expression_errors.append(f"{image_id} analogy_comic panel_count={panel_count!r}，默认必须为 4 或 6")
+            if dialogue_preferred is not True:
+                expression_errors.append(f"{image_id} 类比漫画未设置 dialogue_preferred=true")
+        if output_mode == "detailed" and not explicit_high_density:
+            reason = str(task.get("mode_selection_reason", ""))
+            if not any(token in reason for token in ("机制", "结构", "多层", "用户明确")):
+                expression_errors.append(f"{image_id} detailed 缺少明确的机制/结构选型理由")
+
         invocation = str(task.get("skill_invocation", ""))
         required_tokens = (
             "$maomao-kangkang-illustrations",
@@ -322,6 +371,8 @@ def check_plan_and_insertion(output_dir: Path, manifest: dict[str, Any], plan: d
         absent = [token for token in required_tokens if token not in invocation]
         if absent:
             task_errors.append(f"{image_id} 调用缺少 {', '.join(absent)}")
+        if f"text_density={text_density}" not in invocation:
+            expression_errors.append(f"{image_id} 调用缺少 text_density={text_density}")
 
         heading = normalize_heading(str(task.get("insertion_after_heading", "")))
         if heading not in layout_headings:
@@ -350,6 +401,10 @@ def check_plan_and_insertion(output_dir: Path, manifest: dict[str, Any], plan: d
         report.fail("禁止未授权 normal", f"以下任务未经明确要求切换 normal：{', '.join(normal_errors)}")
     else:
         report.passed("禁止未授权 normal", f"全部 {len(tasks)} 个任务符合全局 {global_mode} 策略")
+    if expression_errors:
+        report.fail("少文字与情节化路由", "；".join(expression_errors))
+    else:
+        report.passed("少文字与情节化路由", "逐图均记录高密度授权、选型理由和文本预算，未发现无授权 high")
     if insertion_errors:
         report.fail("锚点与图文插入", "；".join(insertion_errors))
     else:

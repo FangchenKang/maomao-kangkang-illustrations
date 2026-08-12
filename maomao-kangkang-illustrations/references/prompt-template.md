@@ -1,10 +1,34 @@
 # 生图提示词模板
 
-每张图单独生成。先解析 `output_mode={detailed|comic|analogy_comic|auto}`；兼容 `analog_comic` 写法，但内部统一为 `analogy_comic`。不要把多张图拼在一起。
+每张图单独生成。先判断用户是否显式要求高信息密度或较多图中文字，再解析 `output_mode={detailed|comic|analogy_comic|auto}`；兼容 `analog_comic` 写法，但内部统一为 `analogy_comic`。不要把多张图拼在一起。
 
-- `detailed`：先读正文 -> 提炼 `thesis_statement` -> 拆出 3-5 个 `supporting_points` -> 选择主解释装置 -> 安排角色动作 -> 检查“观点—支点—装置—结论”链条。
+- `detailed`：仅在用户显式要求高信息密度、教学海报、结构化解释、知识图、观点图、信息图，或明确要讲清多层机制/结构时优先；再执行“观点—支点—装置—结论”。
 - `comic`：用低文字、动作和短分镜表达一个判断。
-- `analogy_comic`：先读正文 -> 确定抽象概念 -> 找生活类比 -> 建立映射 -> 设计误判与揭示 -> 拆成 2-4 格 -> 写自然对白 -> 最后一格点题。
+- `analogy_comic`：先读正文 -> 确定抽象概念 -> 找生活类比 -> 建立映射 -> 设计误判与揭示 -> 默认拆成四格，必要时六格 -> 写自然对白 -> 最后一格点题。
+
+默认少文字是硬约束：用户没有显式高密度要求时，禁止堆叠标签、说明板、碎小文字和概念框。封面最多“主标题 + 一句副标/点题短句”；正文单场景图只用少量关键词或短对白；漫画文字只放在对话气泡、短旁白和最后点题。复杂或学术主题本身不能把 `text_density` 提升为 `high`。
+
+## 通用路由与文本预算字段
+
+```yaml
+asset_type: cover | body_illustration | comic | teaching_poster | ip_sheet
+explicit_high_density_request: false
+output_mode: auto | comic | analogy_comic | detailed
+text_density: low | low_to_medium | high
+caption_budget: none | one_short_line | panel_takeaway_only | expanded
+dialogue_preferred: false
+panel_count: 1 | 4 | 6
+cover_text_budget: minimal | expanded
+mode_selection_reason: 为什么该模式比其他模式更适合当前内容
+low_text_strategy_reason: 未显式要求高文字量时，如何让动作、场景或分镜承担表达
+```
+
+默认解析：
+
+- 封面：`text_density=low`、`caption_budget=one_short_line`、`dialogue_preferred=false`、`panel_count=1`、`cover_text_budget=minimal`。
+- 正文单场景动作隐喻：`text_density=low`、`caption_budget=one_short_line`、`panel_count=1`。
+- 正文漫画：`text_density=low_to_medium`、`caption_budget=panel_takeaway_only`、`dialogue_preferred=true`、`panel_count=4`；需要更完整铺垫和理解过程时为 `6`。
+- 高信息密度观点图：只有 `explicit_high_density_request=true` 时才设置 `text_density=high`、`caption_budget=expanded`，并优先 `detailed`。
 
 所有模式都要先明确内部观点。`detailed` 把 `thesis_statement` 显著写在图上；`analogy_comic` 不在开头直接念定义，而由 `final_takeaway` 在最后一格点破。正文配图优先回答“这张图想说明什么”，而不是只回答“图里有哪些概念”。
 
@@ -14,15 +38,17 @@
 - `character=kangkang`
 - `character=couple`
 - `character=maomao_kangkang`
+- `character=daji`
+- `character=mentor_with_kangkang`
 - `character=auto`
 
 ## 渲染模式解析
 
 先解析输出模式，再独立解析渲染模式：
 
-- `character_render_mode=normal`：正常动漫比例，默认。
+- `character_render_mode=normal`：正常动漫比例，仅在用户明确要求时使用。
 - `character_render_mode=chibi`：明显 Q 版比例，约 2.5-4 头身；头部更大、四肢更短、脸型和五官更圆润、表情更明显。
-- `character_render_mode=auto`：默认返回 `normal`；只有用户明确说“Q版、可爱一点、萌一点、轻漫画、小剧场、卡通一点、更亲和、漫画风、分镜感”时返回 `chibi`。
+- `character_render_mode=auto`：默认返回 `chibi`；只有用户明确说“不要 Q 版、正常动漫比例、normal”时返回 `normal`。
 - `character_render_mode=mixed`：保留兼容；主图 normal、局部 chibi。除非用户明确要求，不自动选择。
 
 `chibi` 必须真正改变人物比例和轮廓语言，不能只是把 normal 人物缩小。它只让表达更亲和，不降低信息或故事要求：
@@ -37,6 +63,8 @@
 - 毛毛：深棕侧编发或侧马尾、浅薄荷蓝上衣、蓝白格纹裙、白鞋、温柔明亮。
 - 康康：短黑发、眼镜、蓝衬衫、黑裤、白鞋、理性温和。
 - couple：二人共同完成解释动作或面对一个小情境；角色设定图可以展示克制的陪伴互动，但不要甜腻摆拍。
+- daji：大吉执行解释、批注、引导、鼓励、校准、讲解、点评或反馈；不得只是站在白板旁。
+- mentor_with_kangkang：大吉主导指导动作，康康记录、思考、提问或修改；必须读作导师—学生关系，不能误读成情侣。
 - 禁止 generic cute mascot、纯头像贴纸、无辨识度儿童角色、过度幼态或只有可爱没有内容。
 
 Q 版参考只用于方法校准：
@@ -54,7 +82,7 @@ Generate one polished chibi character IP sheet.
 
 output_mode=auto
 asset_type=chibi_ip_sheet
-character={maomao|kangkang|couple|maomao_kangkang}
+character={maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang}
 character_render_mode=chibi
 
 Show:
@@ -98,10 +126,13 @@ dialogue_lines:
   - panel: 1
     lines: 每格最多两句自然对白
 final_takeaway: 最后一格把故事和抽象概念对应起来的一句短话
-comic_structure: two_panel | three_panel | four_panel
+comic_structure: four_panel | six_panel | two_panel | three_panel
 realism_level: 日常 | 轻夸张 | 漫画化
 teaching_goal: 读者看完后应理解什么
-text_density: low
+text_density: low_to_medium
+caption_budget: panel_takeaway_only
+dialogue_preferred: true
+panel_count: 4 | 6
 forbidden_output:
   - 只做概念贴纸
   - 没有生活情境或情节推进
@@ -119,7 +150,7 @@ forbidden_output:
 3. 先写 `analogy_mapping`，把抽象概念中的关键关系逐一映射到生活情境。
 4. 设计 `mistaken_judgment`。
 5. 设计 `correction_or_reveal`。
-6. 拆成 2-4 格 `storyboard_panels`。
+6. 默认拆成四格 `storyboard_panels`；需要增加情节铺垫和角色消化理解时使用六格。只有用户显式要求极简时才使用 2-3 格。
 7. 为每格写简短 `dialogue_lines`。
 8. 最后一格必须出现 `final_takeaway`，把故事映射回概念。
 9. 检查读者是否能通过情节自然理解概念，而不是靠最后一句硬念定义。
@@ -141,9 +172,12 @@ Generate one standalone 16:9 horizontal Chinese analogy comic for an article.
 
 Output mode:
 output_mode=analogy_comic
-comic_structure={two_panel|three_panel|four_panel}
+comic_structure={four_panel|six_panel|two_panel|three_panel}
 realism_level={日常|轻夸张|漫画化}
-text_density=low
+text_density=low_to_medium
+caption_budget=panel_takeaway_only
+dialogue_preferred=true
+panel_count={4|6}
 
 Concept to explain:
 {concept_to_explain}
@@ -158,7 +192,7 @@ Scenario:
 Story progression:
 {mistaken_judgment}
 {correction_or_reveal}
-{storyboard_panels: 2-4 distinct beats with visible progression, not repeated poses}
+{storyboard_panels: four or six distinct beats with visible progression, not repeated poses}
 
 Dialogue:
 {dialogue_lines: no more than two short natural lines per panel; allow mild humor or surprise without sacrificing accuracy}
@@ -170,7 +204,7 @@ Teaching goal:
 {teaching_goal}
 
 Character mode:
-character={maomao|kangkang|couple|maomao_kangkang|auto}
+character={maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto}
 character_render_mode={normal|chibi|mixed|auto}
 {Inject fixed appearance, outfit, palette, relationship, and cooperation rules from characters/characters.json.}
 
@@ -178,7 +212,7 @@ Chibi execution:
 {If resolved character_render_mode=chibi, use 2.5-4-head-tall proportions, larger heads, shorter limbs, rounder facial features and clearer expressions. Preserve every identity marker. Chibi changes rendering language only; it must not remove the everyday setting, mistaken judgment, correction/reveal, dialogue, or final takeaway.}
 
 Composition:
-Use 2-4 clearly ordered comic panels in one 16:9 image. Each panel must advance the story: setup -> mistaken judgment/action -> correction/reveal -> understanding. Show a concrete everyday environment and functional actions. Preserve enough visual continuity to recognize the same objects and characters across panels.
+Use four clearly ordered panels by default: question/misconception -> initial judgment or wrong reaction -> correction/evidence/mentor explanation -> understanding and takeaway. For six panels, add concrete setup and a character-processing beat without padding or repeated expressions. Show a concrete everyday environment and functional actions. Preserve enough visual continuity to recognize the same objects and characters across panels.
 
 Forbidden output:
 No concept stickers, no abstract empty background, no repeated character posing, no missing dialogue, no missing correction, no missing final takeaway, no textbook-definition dialogue, no ordinary romantic couple skit, no cute stickers without concept mapping, and no inaccurate statistical analogy.
@@ -191,13 +225,14 @@ Generate one standalone 16:9 horizontal Chinese article illustration.
 
 Output mode:
 output_mode=detailed
+explicit_high_density_request=true
 
 Viewpoint priority:
 viewpoint_priority=true. First express a clear viewpoint, then decompose the structure. The image should explain one thesis, not merely display concepts or isolated modules. If the thesis is missing, stop and rewrite the shot list before generating.
 
 Teaching poster mode:
 teaching_poster_mode={true|false}
-information_density={low|medium|high; for methodology, theory, policy mechanism, research design, statistics, and regression topics use at least medium, preferably high}
+information_density={medium|high; use high only because the user explicitly requested a high-information viewpoint image, teaching poster, structural explainer, knowledge diagram, infographic, or equivalent}
 text_budget={brief labels only | thesis banner + 3-5 modules | high-density teaching labels with short explanations}
 
 Thesis statement:
@@ -237,11 +272,11 @@ Explanatory objects:
 {explanatory_objects: path / bridge / scale / funnel / puzzle / gears / tangled thread / map / drawer / sandwich layer / archive box / door / grid / river / steps / lens / device}
 
 Character mode:
-character={maomao|kangkang|couple|maomao_kangkang|auto}
+character={maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto}
 character_render_mode={normal|chibi|mixed|auto}
 Resolved character: {selected_character}
 Resolved render mode: {normal|chibi|mixed}
-Palette source: {maomao palette | kangkang palette | couple joint palette}
+Palette source: {maomao palette | kangkang palette | couple joint palette | daji palette | mentor-student joint palette}
 Relationship mode: {single | couple_support | shared_learning | shared_research | shared_life_record | none}
 
 Cooperation design:

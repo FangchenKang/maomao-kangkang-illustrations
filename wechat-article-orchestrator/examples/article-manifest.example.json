@@ -18,6 +18,7 @@
     "character": "auto",
     "character_render_mode": "chibi",
     "output_mode": "auto",
+    "text_density": "auto",
     "workflow_mode": "auto",
     "delivery_mode": "copy_page",
     "preview": true,
@@ -34,6 +35,23 @@
     "render_mode_reason": "公众号正文配图默认采用统一Q版风格",
     "allow_per_image_override": false
   },
+  "illustration_expression_policy": {
+    "default_strategy": "low_text_story_first",
+    "explicit_high_density_request": false,
+    "high_density_trigger_source": "none",
+    "default_mode_priority": ["single_scene_action", "four_panel_comic", "six_panel_comic", "detailed"],
+    "cover_defaults": {
+      "text_density": "low",
+      "dialogue_preferred": false,
+      "cover_text_budget": "minimal",
+      "panel_count": 1
+    },
+    "body_comic_defaults": {
+      "text_density": "low_to_medium",
+      "dialogue_preferred": true,
+      "panel_count": 4
+    }
+  },
   "workflow": {
     "status": "running",
     "layout_status": "complete",
@@ -44,7 +62,7 @@
     "qa_status": "pending",
     "text_delivery_preserved_on_image_failure": true
   },
-  "image_count": 3,
+  "image_count": 4,
   "files": {
     "editing_report": "editing-report.md",
     "layout_markdown": "layout.md",
