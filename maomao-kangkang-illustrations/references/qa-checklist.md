@@ -8,6 +8,18 @@
 
 所有模式都必须有明确判断，但不强迫 `analogy_comic` 在开头展示完整 `thesis_statement`；它可以在最后一格通过 `final_takeaway` 点破。不要用高信息密度模块数量否定一则叙事完整的类比漫画。
 
+## 默认少文字硬门槛
+
+先检查 `explicit_high_density_request`。如果用户没有明确要求高信息密度、教学海报、结构化解释、概念结构图、观点图、知识卡片、信息图或较多图中文字，则以下任一情况都判为不合格并建议重试：
+
+- 标签、说明板、概念框或碎小文字明显过多。
+- 主视觉被文字挤占，第一眼不知道“发生了什么”。
+- 阅读重心被多个文本模块分散，像 PPT 搬运图或海报说明书。
+- 封面超过“主标题 + 一句副标/点题短句”，或出现密集知识模块。
+- 正文单场景图不用动作和物件表达，反而靠大面积说明文字补救。
+
+封面应先看到主动作或主情境，再读标题；封面像说明书而不像封面，判为不理想。漫画应有情节推进；只有摆拍、重复表情和对白堆砌，判为不合格。Q 版若只是更萌，却没有帮助理解，判为不合格。
+
 ## Q 版校验
 
 仅在解析结果为 `character_render_mode=chibi` 或 `mixed` 时应用：
@@ -55,7 +67,9 @@ Q 版角色设定图属于特殊交付物，不应用“正文图必须有主装
 - 是否真的有情节推进，而不是几格重复摆拍。
 - 是否存在 `mistaken_judgment`，即误判、误解或草率行动。
 - 是否存在 `correction_or_reveal`，即纠正、揭示或后果。
-- 是否使用 2-4 格，并且每格承担不同叙事功能。
+- 是否默认使用四格或必要时六格，并且每格承担不同叙事功能。
+- 四格是否完成“问题/误区—初步判断—纠正/证据—点题”。
+- 六格是否增加了有效铺垫和角色消化理解，而不是重复动作凑格数。
 - 最后一格是否有清楚、简短的 `final_takeaway`。
 - `dialogue_lines` 是否短小自然，像人会说的话，而不是课本定义。
 - 每格对白是否尽量不超过两句。
@@ -101,15 +115,18 @@ Q 版角色设定图属于特殊交付物，不应用“正文图必须有主装
 ## 基础必过项
 
 - 是 16:9 横版。
-- 已正确解析 `character=maomao|kangkang|couple|maomao_kangkang|auto`。
-- 已正确解析 `character_render_mode=normal|chibi|mixed|auto`；用户未指定且没有 Q 版触发词时默认为 `normal`。
-- 明确支持 `character=maomao`、`character=kangkang`、`character=couple`、`character=maomao_kangkang`、`character=auto`。
+- 已正确解析 `character=maomao|kangkang|couple|maomao_kangkang|daji|mentor_with_kangkang|auto`。
+- 已正确解析 `character_render_mode=normal|chibi|mixed|auto`；用户未指定时默认为 `chibi`，仅显式 normal 请求例外。
+- 明确支持 `character=maomao`、`character=kangkang`、`character=couple`、`character=maomao_kangkang`、`character=daji`、`character=mentor_with_kangkang`、`character=auto`。
 - `character=auto` 的选择理由符合 `references/character-routing.md`。
 - 角色外貌、服装、元素和配色符合 `characters/characters.json`。
 - 画面是清新、干净、动漫手绘、轻学术正文配图。
 - 一张图只讲一个核心结构。
 - 中文标注少、短、能读。
 - `analogy_comic` 的对白短、自然、可读，文字密度默认 low。
+- 封面默认是否为 `text_density=low`、`dialogue_preferred=false`、`cover_text_budget=minimal`。
+- 正文漫画默认是否为 `text_density=low_to_medium`、`dialogue_preferred=true`、`panel_count=4|6`。
+- `text_density=high` 是否能追溯到用户显式高信息密度请求；若不能，判定路由错误。
 - 高信息密度模式可以有主观点句、3-5 个模块和简短说明，但文字层级必须清楚。
 - 配色来自所选角色或 couple 联合配色。
 - 没有回到旧黑色实心怪物或旧红橙蓝批注体系。
@@ -141,6 +158,19 @@ Q 版角色设定图属于特殊交付物，不应用“正文图必须有主装
 - 二人共同完成解释动作，例如共同整理、修补路径、转换材料、显影机制或搭建框架。
 - Q 版或轻 Q 版时仍保留各自固定识别点，并保留主观点、主装置和模块。
 - 不过度甜腻、不偶像剧化、不过度亲密、不强烈戏剧化。
+
+## 大吉与导师场景检查
+
+- 大吉是否保留方框眼镜、短寸头或极短发、深棕学院风上衣和结实稳重的导师气质。
+- 参考图所见左眼眉附近小痣是否保留在正确一侧，未丢失、未镜像漂移。
+- 大吉身份是否一眼可读为学术导师，而非普通路人、搞笑老师或康康的替代版本。
+- 大吉是否正在解释、批注、引导、鼓励、校准、讲解、点评或反馈，而不是站在白板、书桌或画面中央摆拍。
+- 用户未要求论文结构图或方法教学海报时，是否优先使用论文批注、学生提问、自然对话、修改箭头和“下一步”卡片，而没有堆叠文字框。
+- 大吉与康康是否通过“提问—圈出问题—解释—记录下一步”推进情节，而非并排展示说明板。
+- 画面是否有观点、动作、学术物件、指导关系和成长氛围。
+- `mentor_with_kangkang` 是否明确为导师—学生；若可误判成情侣场景，判定不合格。
+- Q 版是否仍保留论文结构、修改路径、反馈内容或方法模块；若只剩可爱人物，判定不合格。
+- 大吉是否只在导师指导、论文批改、方法训练、课堂讲解或成长鼓励等合适场景出现，没有替代毛毛、康康或 couple 的常规路由。
 
 ## 参考图检查
 

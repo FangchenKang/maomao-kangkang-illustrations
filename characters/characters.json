@@ -1,11 +1,19 @@
 {
-  "default_mode": "dual_character_ip",
+  "default_mode": "multi_character_ip",
   "default_character": "auto",
   "default_palette_policy": "use_selected_character_palette_only",
   "character_assets": {
     "maomao": "assets/characters/maomao.png",
     "kangkang": "assets/characters/kangkang.png",
-    "couple": "assets/characters/maomao_kangkang_couple.png"
+    "couple": "assets/characters/maomao_kangkang_couple.png",
+    "daji": {
+      "face_reference": "assets/characters/daji/daji_face_reference.png",
+      "classroom_scene": "assets/characters/daji/daji_classroom_scene.png",
+      "office_reference": "assets/characters/daji/daji_office_reference.png",
+      "paper_feedback": "assets/characters/daji/daji_paper_feedback.png",
+      "teaching_kangkang": "assets/characters/daji/daji_teaching_kangkang.png",
+      "growth_encouragement": "assets/characters/daji/daji_growth_encouragement.png"
+    }
   },
   "characters": {
     "maomao": {
@@ -106,6 +114,64 @@
         "white": "#FFFFFF"
       },
       "best_for": ["陪伴", "共同成长", "情侣互动", "共同学习", "一起调研", "一起阅读", "一起记录生活", "温柔日常", "共同面对问题"]
+    },
+    "daji": {
+      "id": "daji",
+      "name_cn": "大吉",
+      "name_en": "Daji",
+      "role_type": "mentor",
+      "identity": "学术导师 / 成长引路人 / 方法训练者",
+      "core_positioning": "温和坚定、鼓励式引导、强调逻辑与成长的学术导师 IP",
+      "gender_expression": "male",
+      "gender_presentation": "male",
+      "render_priority": "chibi",
+      "render_modes": ["chibi", "normal"],
+      "appearance": {
+        "face_shape": "圆润偏宽、稳重亲和",
+        "hair": "短寸头或极短发，整体利落",
+        "eyewear": "方框眼镜",
+        "mole": "画面所见人物左侧眼眉区域上方、靠近左眉外侧上方的一颗明显小痣；生成时以参考图为准，不得镜像漂移",
+        "expression_keywords": ["温和", "沉稳", "鼓励", "专注", "有力量感"]
+      },
+      "body_and_presence": {
+        "build": "结实稳重",
+        "temperament": ["可靠", "正面", "有精神力量", "学术感", "亲和"]
+      },
+      "signature_outfit": {
+        "primary": "深棕或咖啡色学院风 POLO / 上衣",
+        "secondary": "深色长裤",
+        "shoes": "深色简洁皮鞋或休闲鞋",
+        "badge_or_logo": "可出现克制的学术单位徽记或导师身份铭牌，但不得喧宾夺主"
+      },
+      "palette": {
+        "primary": ["#6B4226", "#8B5A3C"],
+        "secondary": ["#2F5D50", "#D8C3A5"],
+        "accent": ["#E0B04B", "#2F6FA3"],
+        "neutral": ["#F7F2EA", "#3A312B"]
+      },
+      "birth_info": { "birthday": "06-27" },
+      "hobbies": ["阅读", "写作", "唱歌"],
+      "motto": "要非常有力气！要非常正面！要越活越好！",
+      "props": ["论文批注稿", "红笔", "书桌", "书架", "咖啡杯", "白板", "方法论书籍", "成长清单", "奖状或导师铭牌"],
+      "scene_strengths": ["指导康康修改论文", "讲研究设计与方法", "一对一学术辅导", "成长鼓励", "导师办公室讨论", "小型课堂讲解", "批改论文", "论文答辩前辅导"],
+      "speaking_style": {
+        "tone": "温和、清楚、鼓励、逻辑明确",
+        "keywords": ["逻辑清晰", "论点明确", "论据扎实", "继续加油", "你已经进步了"]
+      },
+      "routing_keywords": ["导师", "老师", "指导", "论文", "批改", "方法训练", "课堂讲解", "学术成长", "一对一辅导", "讲论文", "给康康讲论文", "答辩准备"],
+      "avoid": ["普通路人化", "痣的位置丢失或镜像漂移", "过度夸张搞笑表情", "过度幼态", "削弱导师身份", "站在白板旁无功能地摆拍"]
+    }
+  },
+  "group_modes": {
+    "mentor_with_kangkang": {
+      "id": "mentor_with_kangkang",
+      "type": "paired_scene",
+      "members": ["daji", "kangkang"],
+      "relationship": "导师与学生",
+      "description": "大吉指导康康论文、方法或成长任务的双人学术场景；它不替代 couple，也绝不是情侣模式。",
+      "scene_strengths": ["论文讲解", "修改建议", "课堂辅导", "答疑", "成长鼓励"],
+      "visual_dynamics": ["大吉解释、批注、指引、校准和反馈", "康康记录、思考、提问和吸收"],
+      "avoid": ["误画成情侣关系", "弱化导师主导的指导动作", "只摆拍不讲解", "覆盖毛毛与康康的 couple 关系节点"]
     }
   }
 }

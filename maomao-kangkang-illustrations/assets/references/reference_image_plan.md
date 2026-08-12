@@ -28,7 +28,7 @@
 ## 使用规则
 
 - 这些图是角色和场景参考，不是必须复刻的构图模板。
-- 使用时先按 `character=maomao|kangkang|couple|auto` 选择角色，再选择相关参考图校准风格。
+- 使用时先按 `character=maomao|kangkang|couple|daji|mentor_with_kangkang|auto` 选择角色，再选择相关参考图校准风格。
 - 生成正文配图时只引用最相关的 1-2 张参考图，避免把参考图变成固定模板。
 - `examples/maomao_kangkang_5_scene_reference.png` 是用户提供的五场景总览图，适合快速校准整体风格、角色关系和场景类型。
 - 如果图像模型生成中文文字不稳定，优先减少文字数量并保留短标签。
